@@ -1,7 +1,8 @@
 // Radios use a large variety of predefined frequencies.
 
 //say based modes like binary are in living/say.dm
-
+// Наши изменения занимают больше 50% файла, принято решение перенести всё в модуль code\__DEFINES\~mod_celadon\radio.dm
+/*
 #define RADIO_CHANNEL_COMMON "Common"
 #define RADIO_KEY_COMMON ";"
 
@@ -32,15 +33,13 @@
 #define RADIO_KEY_CENTCOM "e"
 #define RADIO_TOKEN_CENTCOM ":e"
 
-#define RADIO_CHANNEL_SOLFED "SolFed"
-#define RADIO_CHANNEL_SOLFED_LONG "SolFed (Long-Range)"
-#define RADIO_KEY_SOLFED "s"
-#define RADIO_TOKEN_SOLFED ":s"
+#define RADIO_CHANNEL_SOLGOV "SolGov"
+#define RADIO_KEY_SOLGOV "s"
+#define RADIO_TOKEN_SOLGOV ":s"
 
-#define RADIO_CHANNEL_NANOTRASEN "Nanotrasen"
-#define RADIO_CHANNEL_NANOTRASEN_LONG "Nanotrasen (Long-Range)"
-#define RADIO_KEY_NANOTRASEN "n"
-#define RADIO_TOKEN_NANOTRASEN ":n"
+#define RADIO_CHANNEL_WARRA "Makosso-Warra"
+#define RADIO_KEY_WARRA "mw"
+#define RADIO_TOKEN_WARRA ":mw"
 
 #define RADIO_CHANNEL_VOX "Raider"
 #define RADIO_KEY_VOX "v"
@@ -72,45 +71,21 @@
 #define RADIO_CHANNEL_CTF_RED "Red Team"
 #define RADIO_CHANNEL_CTF_BLUE "Blue Team"
 
-
 #define MIN_FREE_FREQ 1201 // -------------------------------------------------
 // Frequencies are always odd numbers and range from 1201 to 1599.
 
-// [CELADON-EDIT] - FACTION_RADIO
-#define FREQ_CENTCOM 1237 // NT-CentCom comms frequency, gray
-
-#define FREQ_CYBERSUN 1203	// Cybersun Industries and Hardliners comms frequency, teal
-#define FREQ_NGR 1205		// New Gorlex Republic comms frequency, beige
-
-#define FREQ_SYNDICATE 1213
-#define FREQ_SYNDICATE_LONG 1215
-
-#define FREQ_SUNS 1325
-#define FREQ_SUNS_LONG 1327
-
-#define FREQ_INTEQ 1333
-#define FREQ_INTEQ_LONG 1335
-
-#define FREQ_NANOTRASEN 1345
-#define FREQ_NANOTRASEN_LONG 1347
-
-#define FREQ_SOLFED 1353
-#define FREQ_SOLFED_LONG 1355
-
-#define FREQ_ELYSIUM 1339
-#define FREQ_ELYSIUM_LONG 1341
-
-#define FREQ_VOX 1417
-#define FREQ_VOX_LONG 1419
-
-#define FREQ_RAMZI 1421
-#define FREQ_RAMZI_LONG 1423
-
-#define FREQ_PIRATE 1425
-#define FREQ_PIRATE_LONG 1427
-
-#define FREQ_EMERGENCY 1429 // Emergency comms frequency, red
-// [/CELADON-EDIT]
+#define FREQ_SYNDICATE 1213 // Syndicate Coalition comms frequency, dark brown
+#define FREQ_CYBERSUN 1203 // Cybersun Industries and Hardliners comms frequency, teal
+#define FREQ_NGR 1205 // New Gorlex Republic comms frequency, beige
+#define FREQ_SUNS 1207 // Student Union comms frequency, lilac
+#define FREQ_CENTCOM 1337 // MW-CentCom comms frequency, gray
+#define FREQ_SOLGOV 1345 // SolGov comms frequency, dark blue WS ADDITION
+#define FREQ_INTEQ 1347 // Inteq comms frequency, light brown
+#define FREQ_PGF 1349 // PGF comms frequency, lime green
+#define FREQ_WARRA 1351 // Makosso-Warra comms frequency, plum
+#define FREQ_EMERGENCY 1353 // Emergency comms frequency, red
+#define FREQ_MINUTEMEN 1355 // Minutemen comms frequency, soft blue
+#define FREQ_PIRATE 1359 // Pirate comms frequency, gold
 
 #define FREQ_HOLOGRID_SOLUTION 1433
 #define FREQ_STATUS_DISPLAYS 1435
@@ -170,3 +145,5 @@
 
 ///give this to can_receive to specify that there is no restriction on what virtual z level this signal is sent to
 #define RADIO_NO_Z_LEVEL_RESTRICTION 0
+*/
+// Наши изменения занимают больше 50% файла, принято решение перенести всё в модуль code\__DEFINES\~mod_celadon\radio.dm

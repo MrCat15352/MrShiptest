@@ -172,7 +172,7 @@
 /turf/open/floor/plasteel/tech/techmaint,
 /area/ruin/moon/moonbase/cargo)
 "bw" = (
-/obj/structure/flippedtable{
+/obj/structure/barricade/directional/flippedtable{
 	dir = 1
 	},
 /turf/open/floor/carpet/blue,
@@ -733,7 +733,7 @@
 /turf/open/floor/plating/asteroid/moon/lit/surface_craters,
 /area/overmap_encounter/planetoid/moon/explored)
 "fC" = (
-/obj/structure/flippedtable{
+/obj/structure/barricade/directional/flippedtable{
 	dir = 1
 	},
 /obj/effect/decal/cleanable/dirt/dust,
@@ -897,9 +897,6 @@
 	pixel_x = -10;
 	pixel_y = 6
 	},
-/obj/effect/turf_decal/siding/thinplating{
-	dir = 4
-	},
 /obj/effect/turf_decal/trimline/transparent/blue/filled/line{
 	dir = 4
 	},
@@ -944,9 +941,6 @@
 "gY" = (
 /obj/structure/railing/thin/corner{
 	dir = 4
-	},
-/obj/effect/turf_decal/siding/thinplating{
-	dir = 1
 	},
 /obj/effect/turf_decal/trimline/transparent/blue/filled/line{
 	dir = 1
@@ -1120,7 +1114,7 @@
 /area/ruin/moon/moonbase/armory)
 "iI" = (
 /obj/structure/catwalk/over/plated_catwalk/dark,
-/obj/structure/flippedtable{
+/obj/structure/barricade/directional/flippedtable{
 	dir = 1
 	},
 /obj/structure/cable{
@@ -1357,7 +1351,7 @@
 	dir = 4;
 	layer = 2.5
 	},
-/obj/structure/flippedtable{
+/obj/structure/barricade/directional/flippedtable{
 	dir = 4
 	},
 /obj/machinery/atmospherics/pipe/layer_manifold{
@@ -1398,7 +1392,6 @@
 /area/ruin/moon/moonbase/cargo)
 "kN" = (
 /obj/structure/railing/thin/corner,
-/obj/effect/turf_decal/siding/thinplating,
 /obj/effect/turf_decal/trimline/transparent/blue/filled/line,
 /obj/machinery/atmospherics/components/unary/vent_scrubber/on/layer4{
 	dir = 8
@@ -1406,7 +1399,6 @@
 /turf/open/floor/plasteel/tech/grid,
 /area/ruin/moon/moonbase/dorms)
 "kU" = (
-/obj/effect/turf_decal/siding/thinplating/corner,
 /obj/effect/turf_decal/trimline/transparent/blue/filled/corner,
 /obj/machinery/atmospherics/pipe/simple/scrubbers/hidden/layer4{
 	dir = 5
@@ -1470,7 +1462,7 @@
 /turf/open/floor/plasteel/dark,
 /area/ruin/moon/moonbase/cargo)
 "lC" = (
-/obj/structure/flippedtable{
+/obj/structure/barricade/directional/flippedtable{
 	dir = 1
 	},
 /turf/open/floor/plating/asteroid/moon/lit/surface_craters,
@@ -1508,10 +1500,7 @@
 /turf/open/floor/plasteel/tech,
 /area/ruin/moon/moonbase/cargo)
 "lS" = (
-/obj/machinery/computer/electrolyzer_console{
-	pixel_x = 0;
-	pixel_y = 25
-	},
+/obj/machinery/computer/electrolyzer_console/directional/north,
 /obj/machinery/conveyor_switch/oneway{
 	id = "conveyors"
 	},
@@ -1722,7 +1711,7 @@
 /turf/closed/mineral/random/moon/lit,
 /area/ruin/moon/moonbase/refinery)
 "of" = (
-/obj/structure/flippedtable{
+/obj/structure/barricade/directional/flippedtable{
 	dir = 4
 	},
 /turf/open/floor/plating/asteroid/moon/lit/surface_craters,
@@ -1810,9 +1799,6 @@
 /turf/open/floor/plasteel/tech,
 /area/ruin/moon/moonbase/refinery)
 "oO" = (
-/obj/effect/turf_decal/siding/thinplating{
-	dir = 4
-	},
 /obj/effect/turf_decal/trimline/transparent/blue/filled/line{
 	dir = 4
 	},
@@ -2193,7 +2179,7 @@
 /turf/open/floor/plating/asteroid/moon_coarse/dark/lit,
 /area/overmap_encounter/planetoid/moon/explored)
 "tp" = (
-/obj/structure/flippedtable{
+/obj/structure/barricade/directional/flippedtable{
 	dir = 1
 	},
 /obj/effect/decal/cleanable/glass,
@@ -2468,7 +2454,7 @@
 /obj/effect/turf_decal/trimline/transparent/blue/filled/line{
 	dir = 4
 	},
-/obj/structure/flippedtable{
+/obj/structure/barricade/directional/flippedtable{
 	dir = 1
 	},
 /turf/open/floor/plasteel/dark/airless,
@@ -2881,7 +2867,6 @@
 /obj/structure/railing/thin/corner{
 	dir = 8
 	},
-/obj/effect/turf_decal/siding/thinplating,
 /obj/effect/turf_decal/trimline/transparent/blue/filled/line,
 /obj/machinery/light/directional/east,
 /obj/effect/decal/cleanable/dirt/dust,
@@ -3051,9 +3036,6 @@
 /obj/structure/railing/thin/corner{
 	dir = 1
 	},
-/obj/effect/turf_decal/siding/thinplating{
-	dir = 1
-	},
 /obj/effect/turf_decal/trimline/transparent/blue/filled/line{
 	dir = 1
 	},
@@ -3087,9 +3069,6 @@
 /turf/open/floor/plasteel/mono/dark,
 /area/ruin/moon/moonbase/engineering)
 "Bz" = (
-/obj/effect/turf_decal/siding/thinplating/corner{
-	dir = 4
-	},
 /obj/effect/turf_decal/trimline/transparent/blue/filled/corner{
 	dir = 4
 	},
@@ -4447,7 +4426,7 @@
 /turf/open/floor/plasteel/dark,
 /area/ruin/moon/moonbase/dorms)
 "ME" = (
-/obj/structure/flippedtable{
+/obj/structure/barricade/directional/flippedtable{
 	dir = 1
 	},
 /obj/item/stack/tile/carpet/blue,
@@ -4492,9 +4471,6 @@
 /area/ruin/moon/moonbase/refinery)
 "MZ" = (
 /obj/structure/railing/thin/corner{
-	dir = 1
-	},
-/obj/effect/turf_decal/siding/thinplating{
 	dir = 1
 	},
 /obj/effect/turf_decal/trimline/transparent/blue/filled/line{
@@ -4562,7 +4538,7 @@
 /turf/open/floor/plasteel/tech,
 /area/ruin/moon/moonbase/engineering)
 "Nn" = (
-/obj/structure/flippedtable{
+/obj/structure/barricade/directional/flippedtable{
 	dir = 4
 	},
 /obj/item/stack/tile/carpet/blue,
@@ -4668,7 +4644,6 @@
 /obj/structure/railing/thin/corner{
 	dir = 8
 	},
-/obj/effect/turf_decal/siding/thinplating,
 /obj/effect/turf_decal/trimline/transparent/blue/filled/line,
 /obj/effect/decal/cleanable/dirt/dust,
 /turf/open/floor/plasteel/tech/grid,
@@ -5231,7 +5206,7 @@
 "SJ" = (
 /obj/structure/grille/broken,
 /obj/structure/barricade/sandbags,
-/obj/structure/flippedtable,
+/obj/structure/barricade/directional/flippedtable,
 /turf/open/floor/plating{
 	icon_state = "platingdmg3"
 	},
@@ -5671,7 +5646,7 @@
 /obj/effect/turf_decal/trimline/transparent/blue/filled/line{
 	dir = 8
 	},
-/obj/structure/flippedtable{
+/obj/structure/barricade/directional/flippedtable{
 	dir = 1
 	},
 /obj/effect/decal/cleanable/dirt/dust,

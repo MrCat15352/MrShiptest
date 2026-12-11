@@ -1,4 +1,4 @@
-/*
+/* [CELADON-DELETE] - Отключено. Крайне неприятная болезнь.
 /datum/quirk/asthma
 	name = "Asthma"
 	desc = "You suffer from asthma, a inflammatory disorder that causes your airpipe to squeeze shut! Be careful around smoke and irritating gases!"
@@ -8,7 +8,7 @@
 	lose_text = span_notice("You suddenly feel like your lungs just got a lot better at breathing!")
 	medical_record_text = "Patient suffers from asthma."
 	//hardcore_value = 2
-	//quirk_flags = QUIRK_HUMAN_ONLY
+	quirk_flags = QUIRK_HUMAN_ONLY
 	mob_traits = list(TRAIT_ASTHMATIC)
 
 	/// The amount of inflammation we will receive when our owner breathes smoke.
@@ -137,4 +137,4 @@
 	current_attack = null
 
 	COOLDOWN_START(src, next_attack_cooldown, rand(min_time_between_attacks, max_time_between_attacks))
-*/
+[/CELADON-DELETE] */

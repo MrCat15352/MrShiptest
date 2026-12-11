@@ -127,7 +127,7 @@ hp
 
 /datum/supply_pack/faction/independent/gun/challenger
 	name = "Pistol - VI 'Challenger' (9x18mm)"
-	desc = "Contains a double stacked Challenger pistol, produced by Nanotrasen along with Vigilitas Interstellar and is chambered in 9x18mm."
+	desc = "Contains a double stacked Challenger pistol, produced by Warra along with Vigilitas Interstellar and is chambered in 9x18mm."
 	cost = 1100
 	contains = list(/obj/item/storage/guncase/pistol/commander)
 	//spread = 3
@@ -278,10 +278,10 @@ hp
 	crate_name = "laser crate"
 
 /datum/supply_pack/faction/independent/gun/laser
-	name = "Energy - SL L-204 Laser Gun"
+	name = "Energy - SL L-204 'Fuse'"
 	desc = "Contains a NT-SL mass-produced lethal, high-energy laser gun."
 	cost = 1000
-	contains = list(/obj/item/storage/guncase/energy/laser)
+	contains = list(/obj/item/storage/guncase/energy/laser_old)
 	crate_name = "laser crate"
 
 /datum/supply_pack/faction/independent/gun/scatterlaser

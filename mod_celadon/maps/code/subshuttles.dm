@@ -27,9 +27,11 @@
 	name = "Haymaker-class Command Post"
 	description = "Frontiersmen"
 
-/datum/map_template/shuttle/subshuttles/bambulance
+/datum/map_template/shuttle/subshuttles/ambulance
+	file_name = "syndicate_ambulance"
 	name = "Gauze-class Ambulance Pod"
 	description = "Syndicate - Cybersun"
+	prefix = "sMSSV"
 
 //your subshuttle here //why is my subshuttle here
 /datum/map_template/shuttle/subshuttles/falcon
@@ -156,6 +158,12 @@
 	name = "Thunder"
 	description = "InteQ"
 	prefix = "sIQSV"
+
+/datum/map_template/shuttle/subshuttles/thrush
+	file_name = "nanotrasen_thrush"
+	name = "Thrush-class Probe Vessel"
+	description = "Nanotrasen"
+	prefix = "sNTSV"
 
 //Субшатлы для руинок
 /datum/map_template/shuttle/ruin/ruin_jox

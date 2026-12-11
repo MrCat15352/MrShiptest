@@ -29,8 +29,9 @@
 
 	/// The total lists of interactions vessels can do with this object. If nothing, then vessels are unable to interact with this object.
 	var/list/interaction_options
+	// [CELADON-ADD] - New Helm Console Interface
 	var/list/interaction_hail
-
+	// [/CELADON-ADD]
 	/// The time, in deciseconds, needed for this object to call
 	var/dock_time
 	/// The current docking timer ID.
@@ -343,7 +344,7 @@
 	var/choice = tgui_input_list(usr, "What would you like to do at [interact_target]?", "Interact", possible_interactions, timeout = 10 SECONDS)
 	return do_interaction_with(user, interact_target, choice)
 
-
+// [CELADON-ADD] - New Helm Console Interface
 /datum/overmap/proc/show_hail_menu(mob/living/user, datum/overmap/interact_target)
 	if(!user)
 		return
@@ -356,7 +357,8 @@
 		return "There is nothing of interest at [interact_target]."
 
 	return do_hail(user, interact_target)
-	
+// [/CELADON-ADD]
+
 /**
  * This handles the selection of an interaction
  *
@@ -371,7 +373,7 @@
 			return
 		if(INTERACTION_OVERMAP_DOCK)
 			if(docked_to || docking)
-				return "ERROR: Unable to do this currently! Reduce speed or undock!"
+				return "ERROR: Unable to do this while docked! Undock first!"
 
 			var/list/dockables = interact_target.get_dockable_locations(src)
 			if(!dockables.len)
@@ -382,13 +384,17 @@
 			return Dock(interact_target, choice)
 		if(INTERACTION_OVERMAP_QUICKDOCK)
 			if(docked_to || docking)
-				return "ERROR: Unable to do this currently! Undock first!"
+				return "ERROR: Unable to do this while docked! Undock first!"
 			return Dock(interact_target)
+		// 	[CELADON-REMOVE] - New Helm Console Interface
+		// if(INTERACTION_OVERMAP_HAIL)
+		// 	return do_hail(user, interact_target)
+		// [/CELADON-REMOVE]
 		if(INTERACTION_OVERMAP_INTERDICTION)
 			if(docked_to || docking)
-				return "ERROR: Unable to do this currently! Reduce speed or undock!"
+				return "ERROR: Unable to do this while docked! Undock first!"
 			if(interact_target.docked_to || interact_target.docking)
-				return "ERROR: Unable to do this currently! Target is docked or docking!"
+				return "ERROR: Unable to do this while target is docked or docking!"
 
 			var/list/dockables = get_dockable_locations(src)
 			if(!dockables.len)
@@ -427,8 +433,9 @@
 	var/input = stripped_input(user, "Please choose a message to hail the target with.", "Hailing Vessel")
 	if(!input)
 		return
-	priority_announce("[html_decode(input)]", "Outbound Hail to [interact_target]", 'sound/effects/hail.ogg', sender_override = name, zlevel = shuttle_port.virtual_z())
-	interact_target.relay_message(user,interact_target, input)
+	if(docked_to != interact_target.docked_to) // if we're docked on the same thing, dont repeat
+		priority_announce("[html_decode(input)]", "Outbound Hail to [interact_target]", 'sound/effects/hail.ogg', sender_override = name, zlevel = shuttle_port.virtual_z())
+	interact_target.relay_message(user,interact_target, input, src)
 	deadchat_broadcast(" hailed the <span class='name'>[interact_target.name]</span>: [input]", "<span class='name'>[user.real_name]</span>", user, message_type=DEADCHAT_ANNOUNCEMENT)
 	return
 
@@ -437,8 +444,10 @@
  *
  * * user - The user requesting the options.
  * * requesting_interactor - The overmap datum requesting the options.
+ * * message - the message to be sent to the requesting interactor
+ * * sender - the overmap datum that initiated the message
  */
-/datum/overmap/proc/relay_message(mob/living/user, datum/overmap/requesting_interactor, message)
+/datum/overmap/proc/relay_message(mob/living/user, datum/overmap/requesting_interactor, message, datum/overmap/sender)
 	return FALSE
 
 /**
@@ -446,9 +455,11 @@
  *
  * * user - The user requesting the options.
  * * requesting_interactor - The overmap datum requesting the options.
+ * * message - the message to be sent to the requesting interactor
+ * * sender - the overmap datum that initiated the message
  */
-/datum/overmap/ship/controlled/relay_message(mob/living/user, datum/overmap/requesting_interactor, message)
-	priority_announce("[html_decode(message)]", "Incoming Hail", 'sound/effects/hail.ogg', sender_override = requesting_interactor.name, zlevel = shuttle_port.virtual_z())
+/datum/overmap/ship/controlled/relay_message(mob/living/user, datum/overmap/requesting_interactor, message, datum/overmap/sender)
+	priority_announce("[html_decode(message)]", "Incoming Hail from [sender ? sender : "Unknown Source"]", 'sound/effects/hail.ogg', sender_override = requesting_interactor.name, zlevel = shuttle_port.virtual_z())
 	return
 
 /**
@@ -460,8 +471,10 @@
 /datum/overmap/proc/get_interactions(mob/living/user, datum/overmap/requesting_interactor)
 	return interaction_options
 
+// [CELADON-ADD] - New Helm Console Interface
 /datum/overmap/proc/get_hail(mob/living/user, datum/overmap/requesting_interactor)
 	return interaction_hail
+// [/CELADON-ADD]
 /**
  * Gets all the available interaction options.
  *
@@ -694,6 +707,9 @@
 	if(!new_system)
 		CRASH("move_overmaps() called with no valid overmap!")
 
+	//very shitty 'fix' to the runtime that happens when you jump to a sector thats larger than the previous one
+	//if you aren't me and want to fix this in a better, the moving between star systems code should be on overmap_move() insteads
+	overmap_move(1, 1)
 	try
 		current_overmap.overmap_container[x][y] -= src
 	catch(var/exception/error)
@@ -707,6 +723,10 @@
 	else
 		var/list/results = current_overmap.get_unused_overmap_square()
 		overmap_move(results["x"], results["y"])
+	for(var/datum/overmap/towed_datum as anything in contents)
+		towed_datum.current_overmap = current_overmap
+		towed_datum.x = x
+		towed_datum.y = y
 	alter_token_appearance()
 
 

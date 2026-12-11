@@ -75,8 +75,9 @@
 	air_contents.set_temperature(T20C)
 
 	populate_gas()
-
+	// [CELADON-ADD] - ADD: Ovelays Oxygen tank, and pressure alert system - mod_celadon\items\code\tank.dm
 	update_appearance(UPDATE_OVERLAYS)
+	// [/CELADON-ADD]
 	START_PROCESSING(SSobj, src)
 
 	addtimer(CALLBACK(src, PROC_REF(pressure_alerts)), 5 SECONDS, TIMER_STOPPABLE|TIMER_LOOP|TIMER_DELETE_ME)
@@ -229,6 +230,9 @@
 	//Allow for reactions
 	air_contents.react()
 	check_status()
+	// [CELADON-ADD] - ADD: Ovelays Oxygen tank, and pressure alert system - mod_celadon\items\code\tank.dm
+	pressure_alerts()
+	// [/CELADON-ADD]
 
 /obj/item/tank/update_overlays()
 	. = ..()
@@ -251,7 +255,7 @@
 	// Actually sets the overlay. As of now, this has only been done for smaller emergency tanks
 	// The if statement is set as follows due to the coarse search type that the istype proc conducts, as subtypes count as valid types
 	var/mutable_appearance/status_overlay = mutable_appearance(icon, status_overlay_icon_state)
-	
+
 	if(istype(src, /obj/item/tank/internals/emergency_oxygen/double))
 		status_overlay.pixel_x = 1
 		status_overlay.pixel_y = 2

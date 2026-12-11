@@ -15,7 +15,7 @@
 	visor_flags_cover = MASKCOVERSMOUTH | MASKCOVERSEYES | PEPPERPROOF
 	supports_variations = VOX_VARIATION | SNOUTED_VARIATION | KEPORI_VARIATION
 
-// [CELADON-ADD]
+// [CELADON-ADD] - add: SFX-Die
 /obj/item/clothing/mask/gas/sechailer/sec
 	name = "security gas mask"
 	desc = "A standard issue Security gas mask. It doesn't cover the eyes."
@@ -23,6 +23,7 @@
 	mob_overlay_icon = 'mod_celadon/_storage_icons/icons/items/clothing/mask/overlay/hailer.dmi'
 	icon_state = "hailer"
 	item_state = "hailer"
+	unique_death = list('mod_celadon/_storage_sounds/sound/items/gasmask/sec_die.ogg')
 // [/CELADON-ADD]
 
 /obj/item/clothing/mask/gas/sechailer/swat
@@ -30,6 +31,11 @@
 	desc = "A close-fitting tactical mask with an especially aggressive Compli-o-nator 3000."
 	icon_state = "swat"
 	item_state = "swat"
+	// [CELADON-ADD]
+	icon = 'mod_celadon/_storage_icons/icons/items/clothing/mask/hailer.dmi'
+	mob_overlay_icon = 'mod_celadon/_storage_icons/icons/items/clothing/mask/overlay/hailer.dmi'
+	unique_death = list('mod_celadon/_storage_sounds/sound/items/gasmask/sec_die.ogg')
+	// [/CELADON-ADD]
 	flags_inv = HIDEFACIALHAIR | HIDEFACE | HIDEEYES | HIDEEARS | HIDEHAIR
 	visor_flags_inv = 0
 
@@ -49,6 +55,7 @@
 	icon_state = "whistle"
 	item_state = "whistle"
 	slot_flags = ITEM_SLOT_MASK|ITEM_SLOT_NECK
+	w_class = WEIGHT_CLASS_TINY
 	custom_price = 150
 	var/blown_sound = 'sound/misc/whistle.ogg'
 	actions_types = list(/datum/action/item_action/halt)

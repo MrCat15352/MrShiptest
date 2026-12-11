@@ -8,15 +8,22 @@ GLOBAL_LIST_INIT(channel_tokens, list(
 	RADIO_CHANNEL_CYBERSUN = RADIO_TOKEN_CYBERSUN,
 	RADIO_CHANNEL_NGR = RADIO_TOKEN_NGR,
 	RADIO_CHANNEL_SUNS = RADIO_TOKEN_SUNS,
-	RADIO_CHANNEL_NANOTRASEN = RADIO_TOKEN_NANOTRASEN, //Shiptest edits - faction channels, removed department channels
-	RADIO_CHANNEL_ELYSIUM = RADIO_TOKEN_ELYSIUM,
+	RADIO_CHANNEL_WARRA = RADIO_TOKEN_WARRA,
+	RADIO_CHANNEL_MINUTEMEN = RADIO_TOKEN_MINUTEMEN,
+	RADIO_CHANNEL_PGF = RADIO_TOKEN_PGF,
 	RADIO_CHANNEL_INTEQ = RADIO_TOKEN_INTEQ,
+	// RADIO_CHANNEL_PIRATE = RADIO_TOKEN_PIRATE, // [CELADON-DELETE] - FACTION_RADIO
 	MODE_BINARY = MODE_TOKEN_BINARY,
 	// RADIO_CHANNEL_AI_PRIVATE = RADIO_TOKEN_AI_PRIVATE,
-	RADIO_CHANNEL_WIDEBAND = RADIO_TOKEN_WIDEBAND,
+	RADIO_CHANNEL_WIDEBAND = RADIO_TOKEN_WIDEBAND, // [CELADON-EDIT] - OLD CODE: RADIO_CHANNEL_WIDEBAND = RADIO_TOKEN_WIDEBAND
+	// [CELADON-ADD] - FACTION_RADIO
+	RADIO_CHANNEL_SOLFED = RADIO_TOKEN_SOLFED,
+	RADIO_CHANNEL_NANOTRASEN = RADIO_TOKEN_NANOTRASEN,
+	RADIO_CHANNEL_ELYSIUM = RADIO_TOKEN_ELYSIUM,
 	RADIO_CHANNEL_RAMZI = RADIO_TOKEN_RAMZI,
 	RADIO_CHANNEL_PIRATE = RADIO_TOKEN_PIRATE,
 	RADIO_CHANNEL_VOX = RADIO_TOKEN_VOX,
+	// [/CELADON-ADD]
 ))
 
 /obj/item/radio/headset
@@ -131,7 +138,8 @@ GLOBAL_LIST_INIT(channel_tokens, list(
 /obj/item/radio/headset/syndicate/suns
 	name = "SUNS headset"
 	desc = "A headset worn by staff and students of SUNS, both in the frontier and elsewhere."
-	keyslot = new /obj/item/encryptionkey/syndicate/suns
+	keyslot = /obj/item/encryptionkey/syndicate/suns
+	// keyslot2 = /obj/item/encryptionkey/heads/captain // [CELADON-DELETE] - Удалено и перенесено в mod_celadon\items\code\radio\headset.dm
 
 /obj/item/radio/headset/syndicate/suns/command
 	name = "SUNS command headset"
@@ -208,31 +216,29 @@ GLOBAL_LIST_INIT(channel_tokens, list(
 	keyslot2 = /obj/item/encryptionkey/wideband
 
 
-//nanotrasen
-/obj/item/radio/headset/nanotrasen
-	name = "nanotrasen radio headset"
-	desc = "Worn proudly by the battered remnants of Nanotrasen's frontier holdings."
-	icon_state = "nanotrasen_headset"
-	keyslot = /obj/item/encryptionkey/nanotrasen
+//Makosso-Warra
+/obj/item/radio/headset/warra
+	name = "Makosso-Warra radio headset"
+	desc = "Worn proudly by the battered remnants of Makosso-Warra's frontier holdings."
+	icon_state = "warra_headset"
+	keyslot = /obj/item/encryptionkey/warra
 
-/obj/item/radio/headset/nanotrasen/captain
-	name = "nanotrasen captain's radio headset"
-	desc = "Worn proudly by Nanotrasen's remaining captains on the frontier."
-	keyslot = /obj/item/encryptionkey/nanotrasen/captain
-	keyslot2 = /obj/item/encryptionkey/wideband
+/obj/item/radio/headset/warra/captain
+	name = "Makosso-Warra captain's radio headset"
+	desc = "Worn proudly by Makosso-Warra's remaining captains on the frontier."
+	keyslot2 = new /obj/item/encryptionkey/heads/captain
 	command = TRUE
 
-/obj/item/radio/headset/nanotrasen/alt
-	name = "nanotrasen bowman headset"
-	desc = "Worn proudly by the battered remnants of Nanotrasen's frontier holdings. Protects ears from flashbangs."
-	icon_state = "nanotrasen_headset_alt"
+/obj/item/radio/headset/warra/alt
+	name = "Makosso-Warra bowman headset"
+	desc = "Worn proudly by the battered remnants of Makosso-Warra's frontier holdings. Protects ears from flashbangs."
+	icon_state = "warra_headset_alt"
 	hearing_protection = TRUE
 
-/obj/item/radio/headset/nanotrasen/alt/captain
-	name = "nanotrasen captain's bowman headset"
-	desc = "Worn proudly by Nanotrasen's remaining captains on the frontier. Protects ears from flashbangs."
-	keyslot = /obj/item/encryptionkey/nanotrasen/captain
-	keyslot2 = /obj/item/encryptionkey/wideband
+/obj/item/radio/headset/warra/alt/captain
+	name = "Makosso-Warra captain's bowman headset"
+	desc = "Worn proudly by Makosso-Warra's remaining captains on the frontier. Protects ears from flashbangs."
+	keyslot2 = /obj/item/encryptionkey/heads/captain
 	command = TRUE
 
 //clip
@@ -240,7 +246,7 @@ GLOBAL_LIST_INIT(channel_tokens, list(
 	name = "minutemen radio headset"
 	desc = "Used by militias flying the five stars of the CLIP Minutemen."
 	icon_state = "clip_headset"
-	//keyslot = /obj/item/encryptionkey/minutemen
+	// keyslot = /obj/item/encryptionkey/minutemen // [CELADON-DELETE] - Удалено и перенесено в mod_celadon\items\code\radio\headset.dm
 
 /obj/item/radio/headset/clip/captain
 	name = "minuteman officer radio headset"
@@ -319,7 +325,7 @@ GLOBAL_LIST_INIT(channel_tokens, list(
 /obj/item/radio/headset/pgf
 	name = "\improper PGF headset"
 	desc = "A headset often worn by members of the PGFN and PGFMC."
-	//keyslot = /obj/item/encryptionkey/pgf
+	// keyslot = /obj/item/encryptionkey/pgf // [CELADON-DELETE] - Удалено и перенесено в mod_celadon\items\code\radio\headset.dm
 
 /obj/item/radio/headset/pgf/captain
 	name = "\improper PGF official radio headset"

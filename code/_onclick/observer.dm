@@ -35,6 +35,7 @@
 		return
 	if(LAZYACCESS(modifiers, ALT_CLICK))
 		AltClickNoInteract(src, A)
+		src.checkPlayerPanel(A) // [CELADON-ADD] - Show Player Panel
 		return
 	if(LAZYACCESS(modifiers, CTRL_CLICK))
 		CtrlClickOn(A)
@@ -51,7 +52,9 @@
 	if(SEND_SIGNAL(src, COMSIG_ATOM_ATTACK_GHOST, user) & COMPONENT_NO_ATTACK_HAND)
 		return TRUE
 	if(user.client)
-		if(user.gas_scan && atmosanalyzer_scan(user, src))
+		// [CELADON-EDIT] - OLD CODE: if(user.gas_scan && atmosanalyzer_scan(user, src))
+		if((user.ghost_hud_flags & GHOST_GAS) && atmosanalyzer_scan(user, src))
+		// [/CELADON-EDIT]
 			return TRUE
 		else if(isAdminGhostAI(user))
 			attack_ai(user)
@@ -60,9 +63,20 @@
 	return FALSE
 
 /mob/living/attack_ghost(mob/dead/observer/user)
+	// [CELADON-EDIT] - OLD CODE:
+	/*
 	if(user.client && user.health_scan)
-		healthscan(user, src, 2, TRUE, TRUE)
+		healthscan(user, src, 3, TRUE, TRUE)
 	if(user.client && user.chem_scan)
+	*/
+	. = ..()
+	if(isnull(user.client))
+		return
+
+	if (user.ghost_hud_flags & GHOST_HEALTH)
+		healthscan(user, src, 1, TRUE)
+	if (user.ghost_hud_flags & GHOST_CHEM)
+	// [/CELADON-EDIT]
 		chemscan(user, src)
 	return ..()
 

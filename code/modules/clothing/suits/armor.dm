@@ -112,6 +112,7 @@
 	item_state = "duster_sec"
 	cold_protection = CHEST|GROIN|LEGS|ARMS
 	heat_protection = CHEST|GROIN|LEGS|ARMS
+	supports_variations = DIGITIGRADE_VARIATION
 
 /obj/item/clothing/suit/armor/hos
 	name = "armored greatcoat"
@@ -146,14 +147,14 @@
 	desc = "A white jacket with silver rank pips and body armor strapped on top."
 	icon_state = "armor_warden_jacket"
 
-/obj/item/clothing/suit/armor/vest/security/warden/alt/nt
+/obj/item/clothing/suit/armor/vest/security/warden/alt/warra
 	name = "warden's red armored jacket"
 	desc = "A red jacket with silver rank pips and body armor strapped on top."
 	icon_state = "armor_rwarden_jacket"
 
 /obj/item/clothing/suit/armor/vest/leather
 	name = "security overcoat"
-	desc = "Lightly armored leather overcoat meant as casual wear for high-ranking officers. Bears the crest of Nanotrasen Security."
+	desc = "Lightly armored leather overcoat meant as casual wear for high-ranking officers. Bears the crest of Vigilitas Security."
 	icon_state = "armor_leathercoat-sec"
 	item_state = "hostrench"
 	cold_protection = CHEST|GROIN|LEGS|ARMS
@@ -173,11 +174,6 @@
 	name = "Syndicate captain's vest"
 	desc = "A sinister looking vest of advanced armor worn over a black and red fireproof jacket. The gold collar and shoulders denote that this belongs to a high ranking Syndicate officer."
 	icon_state = "carapace_syndie"
-
-/obj/item/clothing/suit/armor/vest/capcarapace/cybersun
-	name = "Cybersun captain's haori"
-	desc = "An extraordinarily fashionable haori, utilized by Cybersun captains. Weaved with armored fabric to protect the user from gunshots."
-	icon_state = "carapace_cybersun"
 
 /obj/item/clothing/suit/armor/vest/capcarapace/captunic
 	name = "captain's parade coat"

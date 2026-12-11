@@ -3,7 +3,6 @@
 
 #include "_resprite.dm"
 
-#include "code/atmos.dm"
 #include "code/camera.dm"
 #include "code/card.dm"
 #include "code/clothing.dm"
@@ -21,6 +20,7 @@
 #include "code/singularity.dm"
 #include "code/soda.dm"
 #include "code/eggs.dm"
+#include "code/tails.dm"
 #include "code/wallet.dm"
 
 #endif

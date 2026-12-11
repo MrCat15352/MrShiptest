@@ -20,12 +20,12 @@
 	sharpness = SHARP_POINTY
 	wound_bonus = 15
 	armor = list("melee" = 0, "bullet" = 0, "laser" = 0, "energy" = 0, "bomb" = 0, "bio" = 0, "rad" = 0, "fire" = 50, "acid" = 50)
-	item_flags = EYE_STAB
 	tool_behaviour = TOOL_KNIFE
 	demolition_mod = 0.75
 
 /obj/item/melee/knife/ComponentInitialize()
 	. = ..()
+	AddElement(/datum/element/eyestab)
 	set_butchering()
 
 ///Adds the butchering component, used to override stats for special cases
@@ -164,9 +164,9 @@
 /obj/item/melee/knife/switchblade
 	name = "switchblade"
 	icon_state = "switchblade"
-	lefthand_file = 'icons/mob/inhands/weapons/swords_lefthand.dmi'
-	righthand_file = 'icons/mob/inhands/weapons/swords_righthand.dmi'
-	world_file = null
+	item_state = "switchblade"
+	lefthand_file = 'icons/mob/inhands/weapons/knifes_lefthand.dmi'
+	righthand_file = 'icons/mob/inhands/weapons/knifes_righthand.dmi'
 	desc = "A sharp, concealable, spring-loaded knife."
 	flags_1 = CONDUCT_1
 	force = 3

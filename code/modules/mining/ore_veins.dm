@@ -34,7 +34,9 @@ GLOBAL_LIST_EMPTY(ore_veins)
 	var/drop_rate_amount_min = 15
 	var/drop_rate_amount_max = 20
 	///variables for the mob spawners we generate
+	///how many mobs can each spawner have active at once?
 	var/max_mobs = 3
+	///time between mob spawner mob spawns.
 	var/spawn_time = 10 SECONDS
 	var/mob_types = list(
 		// [CELADON-ADD] - RETURN_CONTENT
@@ -118,12 +120,6 @@ GLOBAL_LIST_EMPTY(ore_veins)
 	return ..()
 
 /obj/structure/vein/proc/begin_spawning()
-	// [CELADON-ADD] - CELADON_FIXES - FIXES_DRILLCLASS - Проверяем, не завершена ли миссия перед запуском спавна
-	if(istype(our_drill, /obj/machinery/drill/mission))
-		var/obj/machinery/drill/mission/mission_drill = our_drill
-		if(mission_drill.num_current >= mission_drill.num_wanted)
-			return
-	// [/CELADON-ADD]
 	currently_spawning = TRUE
 	START_PROCESSING(SSprocessing, src)
 
@@ -138,17 +134,6 @@ GLOBAL_LIST_EMPTY(ore_veins)
 /obj/structure/vein/process(seconds_per_tick)
 	if(!currently_spawning)
 		return
-	// [CELADON-ADD] - CELADON_FIXES - FIXES_DRILLCLASS - Проверяем, существует ли бур
-	if(!our_drill || QDELETED(our_drill))
-		stop_spawning()
-		return
-	// Дополнительная проверка для буров миссии
-	if(istype(our_drill, /obj/machinery/drill/mission))
-		var/obj/machinery/drill/mission/mission_drill = our_drill
-		if(mission_drill.num_current >= mission_drill.num_wanted)
-			stop_spawning()
-			return
-	// [/CELADON-ADD]
 	try_spawning_spawner()
 
 /obj/structure/vein/proc/try_spawning_spawner()
@@ -173,6 +158,8 @@ GLOBAL_LIST_EMPTY(ore_veins)
 /obj/structure/vein/proc/pick_tile(list/peel)
 	if(!length(peel))
 		peel = turf_peel(spawn_distance_max, spawn_distance_min, src, TRUE)
+	if(!length(peel))
+		return get_turf(src)
 	var/turf/open/spawning_tile
 	if(length(peel))
 		spawning_tile = pick(peel)
@@ -186,21 +173,9 @@ GLOBAL_LIST_EMPTY(ore_veins)
 	return spawning_tile
 
 /obj/structure/vein/proc/increment_wave_tally()
-	// [CELADON-EDIT] - CELADON_FIXES - FIXES_DRILLCLASS - Добавлена проверка QDELETED для защиты от удаленных буров
-	//if(!our_drill || !our_drill.active)
-	//	wave_tally = 0
-	//	return TRUE
-	if(!our_drill || QDELETED(our_drill) || !our_drill.active)
+	if(!our_drill || !our_drill.active)
 		wave_tally = 0
 		return TRUE
-
-	// Проверяем, не завершена ли миссия (для буров миссии)
-	if(istype(our_drill, /obj/machinery/drill/mission))
-		var/obj/machinery/drill/mission/mission_drill = our_drill
-		if(mission_drill.num_current >= mission_drill.num_wanted)
-			wave_tally = 0
-			return FALSE
-	// [/CELADON-EDIT]
 	wave_tally += 1
 	if(wave_tally > waves_per_break)
 		wave_tally = 0
@@ -300,6 +275,21 @@ GLOBAL_LIST_EMPTY(ore_veins)
 		/obj/item/stack/ore/diamond = 8,
 		/obj/item/stack/ore/bluespace_crystal = 5,
 		)
+/obj/structure/vein/lavaland/classfour
+	mining_charges = 30
+	vein_class = 4
+	mob_types = list(
+		/mob/living/simple_animal/hostile/asteroid/goliath/beast/nest = 60,
+		/mob/living/simple_animal/hostile/asteroid/hivelord/legion/nest = 30,
+		/mob/living/simple_animal/hostile/asteroid/brimdemon = 20,
+		/mob/living/simple_animal/hostile/asteroid/goliath/beast/ancient = 5,
+		/mob/living/simple_animal/hostile/asteroid/hivelord/legion/dwarf/nest = 10,
+		)
+	max_mobs = 6
+	spawn_time = 8 SECONDS
+	ore_list = list(
+		/obj/item/stack/ore/bluespace_crystal = 10,
+	)
 
 // TODO: populate all planet veins with class 4s ; this exact path should not be used, used as a templa
 /obj/structure/vein/classfour
@@ -480,6 +470,22 @@ GLOBAL_LIST_EMPTY(ore_veins)
 		/obj/item/stack/ore/diamond = 10,
 		)
 
+/obj/structure/vein/jungle/classfour
+	vein_class = 4
+	mining_charges = 10
+	ore_list = list(
+		/obj/item/stack/ore/bluespace_crystal = 10,
+	)
+	mob_types = list(
+		/mob/living/simple_animal/hostile/asteroid/wolf/random = 20,
+		/mob/living/simple_animal/hostile/poison/giant_spider/tarantula = 1,
+		/mob/living/simple_animal/hostile/jungle/seedling = 5,
+		/mob/living/simple_animal/hostile/jungle/mega_arachnid = 20,
+		/mob/living/simple_animal/hostile/jungle/mook = 30,
+	)
+	max_mobs = 4
+	spawn_time = 10 SECONDS
+
 //Sand planets - more or less the same as lavaland but with the sand planet variants
 
 /obj/structure/vein/sand
@@ -503,7 +509,6 @@ GLOBAL_LIST_EMPTY(ore_veins)
 		/mob/living/simple_animal/hostile/asteroid/goliath/beast/whitesands/nest = 60,
 		/mob/living/simple_animal/hostile/asteroid/hivelord/legion/nest = 20,
 		/mob/living/simple_animal/hostile/asteroid/basilisk/whitesands = 30,
-		/mob/living/simple_animal/hostile/asteroid/basilisk/whitesands/heat = 10,
 		)
 
 	ore_list = list(

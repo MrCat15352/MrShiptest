@@ -21,6 +21,7 @@
 	COOLDOWN_DECLARE(pulse_cooldown)
 	COOLDOWN_DECLARE(pulse_secondary_cooldown)
 	var/pulse_delay = 15 SECONDS
+	var/secondary_pulse_delay = 15 SECONDS
 
 	var/countdown_colour
 	var/obj/effect/countdown/anomaly/countdown
@@ -42,7 +43,7 @@
 	if (!impact_area)
 		return INITIALIZE_HINT_QDEL
 
-	research_value = rand(500,4000)
+	research_value = rand(3000,8000) // [CELADON-EDIT] - ANOMALY_BALANCE - OLD_CODE: research_value = rand(500,4000)
 	pulse_delay = rand(pulse_delay*0.5, pulse_delay*1.5)
 
 	src.drops_core = drops_core

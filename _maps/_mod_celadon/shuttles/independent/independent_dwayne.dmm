@@ -684,16 +684,13 @@
 /turf/closed/wall,
 /area/ship/medical)
 "oE" = (
-/obj/structure/sink{
-	pixel_y = 17
-	},
-/obj/structure/mirror{
-	pixel_y = 28
-	},
 /obj/effect/turf_decal/corner/opaque/white/mono,
 /obj/effect/turf_decal/corner/opaque/blue/border{
 	dir = 9
 	},
+/obj/effect/decal/cleanable/blood/old,
+/obj/machinery/light/directional/north,
+/obj/structure/table/optable,
 /turf/open/floor/plasteel/mono/white,
 /area/ship/medical)
 "oR" = (
@@ -1237,7 +1234,7 @@
 /obj/structure/cable{
 	icon_state = "1-8"
 	},
-/obj/effect/turf_decal/corner/opaque/ntblue/half{
+/obj/effect/turf_decal/corner/opaque/nanotrasenblue/half{
 	dir = 4
 	},
 /turf/open/floor/plasteel/dark,
@@ -1567,9 +1564,7 @@
 /obj/effect/turf_decal/corner/opaque/blue/half{
 	dir = 4
 	},
-/obj/machinery/computer/operating/retro{
-	dir = 4
-	},
+/obj/machinery/computer/operating/retro,
 /turf/open/floor/plasteel/mono/white,
 /area/ship/medical)
 "JH" = (
@@ -1709,7 +1704,7 @@
 /obj/structure/bed,
 /obj/item/bedsheet/brown,
 /obj/structure/curtain/bounty,
-/obj/structure/sign/poster/official/no_erp{
+/obj/structure/sign/poster/nanotrasen/no_erp{
 	pixel_y = 32
 	},
 /turf/open/floor/wood,
@@ -1833,7 +1828,7 @@
 	dir = 5
 	},
 /obj/machinery/light/directional/south,
-/obj/effect/turf_decal/corner/opaque/ntblue/half{
+/obj/effect/turf_decal/corner/opaque/nanotrasenblue/half{
 	dir = 4
 	},
 /turf/open/floor/plasteel/dark,
@@ -1883,8 +1878,8 @@
 	icon_state = "0-2"
 	},
 /obj/structure/cable,
-/obj/item/clothing/gloves/color/yellow,
-/obj/item/clothing/gloves/color/yellow,
+/obj/item/clothing/gloves/insulated,
+/obj/item/clothing/gloves/insulated,
 /obj/item/reagent_containers/glass/beaker{
 	list_reagents = list(/datum/reagent/fuel=50)
 	},
@@ -2001,7 +1996,7 @@
 /obj/item/storage/backpack/duffelbag/med/surgery,
 /obj/item/clothing/mask/surgical,
 /obj/item/clothing/suit/apron/surgical,
-/obj/item/clothing/gloves/color/latex/nitrile,
+/obj/item/clothing/gloves/nitrile,
 /obj/effect/turf_decal/borderfloor{
 	dir = 8
 	},
@@ -2011,8 +2006,6 @@
 /turf/open/floor/plasteel/mono/white,
 /area/ship/medical)
 "RS" = (
-/obj/structure/bed,
-/obj/effect/decal/cleanable/blood/old,
 /obj/effect/turf_decal/corner/opaque/white/mono,
 /obj/effect/turf_decal/borderfloor{
 	dir = 8
@@ -2020,7 +2013,13 @@
 /obj/effect/turf_decal/corner/opaque/blue/half{
 	dir = 4
 	},
-/obj/machinery/light/directional/west,
+/obj/structure/mirror{
+	pixel_x = -24
+	},
+/obj/structure/sink{
+	dir = 4;
+	pixel_x = -12
+	},
 /turf/open/floor/plasteel/mono/white,
 /area/ship/medical)
 "RT" = (
@@ -2225,7 +2224,7 @@
 /obj/structure/cable{
 	icon_state = "2-4"
 	},
-/obj/effect/turf_decal/corner/opaque/ntblue/half{
+/obj/effect/turf_decal/corner/opaque/nanotrasenblue/half{
 	dir = 4
 	},
 /turf/open/floor/plasteel/dark,

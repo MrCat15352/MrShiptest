@@ -34,39 +34,23 @@
 	barefootstep = FOOTSTEP_SAND
 	clawfootstep = FOOTSTEP_SAND
 
-// Новая разновидность снега, просто рескин
-/turf/open/floor/plating/asteroid/snow/temperatre/snow
-	icon = 'mod_celadon/_storage_icons/icons/structures/snow.dmi'
-	icon_state = "snow"
-	icon_plating = "snow"
-
-// А вот это уже глубокий снег и он ещё сильнее замедляет передвижение
-/turf/open/floor/plating/asteroid/snow/temperatre/snow_rough
-	name = "snow rough"
-	desc = "It's so rough snow."
-	slowdown = 2.5
-	icon = 'mod_celadon/_storage_icons/icons/structures/snow.dmi'
-	icon_state = "snow_rough"
-	icon_plating = "snow_rough"
-
-
 // Растительность для снега
 /obj/structure/flora/rock/pile/icy_stone
 	name = "icey stone"
-	icon = 'mod_celadon/_storage_icons/icons/structures/snow.dmi'
-	icon_state = "snowstone"
+	icon = 'mod_celadon/_storage_icons/icons/structures/snow_old.dmi'
+	icon_state = "snowstone1"
 
 /obj/structure/flora/rock/pile/icy_stone/Initialize()
 	. = ..()
-	icon_state = "snowstone"
+	icon_state = "snowstone2"
 
 /obj/structure/flora/ausbushes/snowshrub
-	icon = 'mod_celadon/_storage_icons/icons/structures/snow.dmi'
-	icon_state = "snowshrub"
+	icon = 'mod_celadon/_storage_icons/icons/structures/snow_old.dmi'
+	icon_state = "snowstone3"
 
 /obj/structure/flora/ausbushes/snowshrub/Initialize()
 	. = ..()
-	icon_state = "snowshrub"
+	icon_state = "snowstone4"
 
 // MARK: DARK
 

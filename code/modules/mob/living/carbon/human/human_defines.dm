@@ -47,9 +47,6 @@
 	var/jumpsuit_style = PREF_SUIT		//suit/skirt
 	var/exowear = PREF_EXOWEAR			//exowear
 
-	///Whether this human started with a full-body prosthesis
-	var/fbp = FALSE
-
 	//Equipment slots
 	var/obj/item/clothing/wear_suit = null
 	var/obj/item/clothing/w_uniform = null
@@ -85,6 +82,9 @@
 
 	/// Height of the mob
 	VAR_PROTECTED/mob_height = HUMAN_HEIGHT_MEDIUM
+
+	/// Pronouns of the mob
+	var/pronouns = null // all pronoun stuff is for players and will read gender for pronouns if this is null
 
 // [CELADON-ADD] - CELADON_EMOTES
 /mob/living/carbon/human/proc/get_age_pitch(species_pitch = 85)

@@ -99,6 +99,13 @@
 			if(GLOB.real_names_joined.Find(name))
 				to_chat(spawnee, span_warning("Кто-то уже создал корабль с этим именем."))
 				return
+			if(template.category == "Pirates")
+				return
+				// Уводим логику в mod_celadon\ship_selection_rework\code\ship_select_enhanced.dm, но что, чёрт возьми, это такое? Мои глаза истекают кровью. Пожалуйста исправьте эту логику.
+			if(template.category == "Independent")
+				return
+			if(template.category == "Elysium")
+				return
 			// [/CELADON-ADD]
 			if(SSovermap.ship_spawning)
 				to_chat(spawnee, span_danger("Корабль сейчас создаётся. Попробуйте снова через некоторое время."))
@@ -141,6 +148,11 @@
 
 			to_chat(spawnee, "<span class='danger'>Your [template.name] is being prepared. Please be patient!</span>")
 			var/datum/overmap/ship/controlled/target = SSovermap.spawn_ship_at_start(template, ship_loc, selected_system)
+
+			// [CELADON-ADD] - Secret - Используется для сбора статистики о покупке кораблей.
+			if(CONFIG_GET(flag/ShipStats))
+				SSdbcore_ShipStat(usr, template)
+			// [/CELADON-ADD]
 
 			if(!target?.shuttle_port)
 				to_chat(spawnee, span_danger("There was an error loading the ship. Please contact admins!"))

@@ -2,8 +2,8 @@
 	name = "\improper Kepori"
 	id = SPECIES_KEPORI
 	default_color = "6060FF"
-	species_traits = list(SCLERA, MUTCOLORS, MUTCOLORS_SECONDARY, HAS_FLESH, HAS_BONE)
-	inherent_traits = list(TRAIT_SCOOPABLE)
+	species_traits = list(MUTCOLORS, MUTCOLORS_SECONDARY)
+	inherent_traits = list(TRAIT_SCOOPABLE, TRAIT_TAILED)
 	mutant_bodyparts = list("kepori_body_feathers", "kepori_head_feathers", "kepori_tail_feathers", "kepori_feathers")
 	default_features = list("mcolor" = "0F0", "wings" = "None", "kepori_feathers" = "None", "kepori_head_feathers" = "None",  "kepori_body_feathers" = "None", "kepori_tail_feathers" = "None")
 	meat = /obj/item/food/meat/slab/chicken
@@ -18,9 +18,11 @@
 	species_eye_path = 'icons/mob/species/kepori/kepori_eyes.dmi'
 	heatmod = 0.67
 	coldmod = 1.5
-	// brutemod = 1.5
-	// burnmod = 1.5
-	speedmod = -0.30	// [CELADON-EDIT] - CELADON_BALANCE_SPECIES - Было -0.10
+	//[CELADON-EDIT] - CELADON_BALANCE_SPECIES - No more PTITZA combat
+	brutemod = 1.5
+	burnmod = 1.5
+	speedmod = -0.30	// Было -0.10
+	//[/CELADON-EDIT]
 
 	bodytemp_heat_damage_limit = HUMAN_BODYTEMP_HEAT_DAMAGE_LIMIT + 35
 	bodytemp_cold_damage_limit = HUMAN_BODYTEMP_COLD_DAMAGE_LIMIT + 3
@@ -32,7 +34,6 @@
 
 	fire_overlay = "generic"
 
-	mutanttongue = /obj/item/organ/tongue/kepori
 	species_language_holder = /datum/language_holder/kepori
 	var/datum/action/innate/keptackle/keptackle
 	/// # Inherit tackling variables #
@@ -51,6 +52,18 @@
 
 	bodytype = BODYTYPE_KEPORI
 
+	species_organs = list(
+		ORGAN_SLOT_BRAIN = /obj/item/organ/brain,
+		ORGAN_SLOT_HEART = /obj/item/organ/heart,
+		ORGAN_SLOT_LUNGS = /obj/item/organ/lungs,
+		ORGAN_SLOT_EYES = /obj/item/organ/eyes,
+		ORGAN_SLOT_EARS = /obj/item/organ/ears,
+		ORGAN_SLOT_TONGUE = /obj/item/organ/tongue/kepori,
+		ORGAN_SLOT_LIVER = /obj/item/organ/liver,
+		ORGAN_SLOT_STOMACH = /obj/item/organ/stomach,
+		ORGAN_SLOT_APPENDIX = /obj/item/organ/appendix,
+	)
+
 	species_limbs = list(
 		BODY_ZONE_CHEST = /obj/item/bodypart/chest/kepori,
 		BODY_ZONE_HEAD = /obj/item/bodypart/head/kepori,
@@ -60,16 +73,7 @@
 		BODY_ZONE_R_LEG = /obj/item/bodypart/leg/right/kepori,
 	)
 
-	species_robotic_limbs = list(
-		BODY_ZONE_CHEST = /obj/item/bodypart/chest/robot/kepori,
-		BODY_ZONE_HEAD = /obj/item/bodypart/head/robot/kepori,
-		BODY_ZONE_L_ARM = /obj/item/bodypart/l_arm/robot/surplus/kepori,
-		BODY_ZONE_R_ARM = /obj/item/bodypart/r_arm/robot/surplus/kepori,
-		BODY_ZONE_L_LEG = /obj/item/bodypart/leg/left/robot/surplus/kepori,
-		BODY_ZONE_R_LEG = /obj/item/bodypart/leg/right/robot/surplus/kepori,
-	)
-
-	robotic_eyes = /obj/item/organ/eyes/robotic/kepori
+	prosthetic_style = /datum/sprite_accessory/body/prosthetic/kepori
 
 	//I'm not emotionally prepared to spend ten more hours splicing overlays together
 	damage_overlay_type = ""
@@ -111,16 +115,16 @@
 							"[WEST]" = list("x" =  -3, "y" = -3)
 							),
 		"[SUIT_STORE_LAYER]" = list(
-							"[NORTH]" = list("x" = 8, "y" = -1),
-							"[EAST]" = list("x" = 8, "y" = -1),
-							"[SOUTH]" = list("x" = 8, "y" = -1),
-							"[WEST]" = list("x" =  -8, "y" = -1),
+							"[NORTH]" = list("x" = 9, "y" = -3), // [CELADON-ADD] - SPECIES OFFSETS
+							"[EAST]" = list("x" = 16, "y" = -3),
+							"[SOUTH]" = list("x" = 9, "y" = -3),
+							"[WEST]" = list("x" =  0, "y" = -3)
 							),
 		"[BACK_LAYER]" = list(
 							"[NORTH]" = list("x" = 9, "y" = -3),
 							"[EAST]" = list("x" = 16, "y" = -3),
 							"[SOUTH]" = list("x" = 9, "y" = -3),
-							"[WEST]" = list("x" =  0, "y" = -3)
+							"[WEST]" = list("x" =  0, "y" = -3) // [/CELADON-ADD] - SPECIES OFFSETS
 							),
 	)
 

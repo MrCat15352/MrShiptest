@@ -53,7 +53,7 @@
 	var/tinttotal = 0	/// Total level of visualy impairing items
 
 	var/list/icon_render_keys = list()
-	var/list/bodyparts = list(
+	var/list/obj/item/bodypart/bodyparts = list(
 		BODY_ZONE_CHEST = /obj/item/bodypart/chest,
 		BODY_ZONE_HEAD = /obj/item/bodypart/head,
 		BODY_ZONE_L_ARM = /obj/item/bodypart/l_arm,
@@ -90,6 +90,9 @@
 
 	/// All of the wounds a carbon has afflicted throughout their limbs
 	var/list/all_wounds
+
+	/// Assoc list of BODY_ZONE -> wounding_type. Set when a limb is dismembered, unset when one is attached. Used for determining what scar to add when it comes time to generate them.
+	var/list/body_zone_dismembered_by
 
 	/// Levels of moth dust
 	var/mothdust

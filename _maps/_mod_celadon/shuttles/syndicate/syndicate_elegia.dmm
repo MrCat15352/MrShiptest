@@ -209,11 +209,11 @@
 /obj/item/clothing/neck/stripedbluescarf,
 /obj/item/clothing/head/beret/black,
 /obj/item/clothing/under/syndicate/sniper,
-/obj/item/reagent_containers/food/drinks/bottle/holywater,
+/obj/item/reagent_containers/food/drinks/bottle/sarsaparilla,
 /obj/item/clothing/suit/armor/vest/security/brig_phys{
 	name = "lead doctor's jacket"
 	},
-/obj/item/clothing/gloves/color/latex/nitrile,
+/obj/item/clothing/gloves/nitrile,
 /obj/item/ammo_box/magazine/m10mm_ringneck,
 /obj/item/ammo_box/magazine/m10mm_ringneck,
 /obj/item/clothing/accessory/holster,
@@ -864,7 +864,7 @@
 	},
 /obj/structure/curtain,
 /obj/item/bikehorn/rubberducky,
-/obj/structure/sign/poster/official/cleanliness{
+/obj/structure/sign/poster/nanotrasen/cleanliness{
 	pixel_x = -32
 	},
 /obj/effect/turf_decal/borderfloorblack{
@@ -1598,7 +1598,7 @@
 /obj/item/pickaxe/mini,
 /obj/item/storage/bag/ore,
 /obj/item/mining_scanner,
-/obj/item/clothing/under/syndicate/cybersun,
+/obj/item/clothing/under/cybersun,
 /turf/open/floor/plasteel/tech/grid,
 /area/ship/cargo)
 "Aa" = (
@@ -2091,8 +2091,8 @@
 	pixel_y = -5
 	},
 /obj/item/clothing/glasses/hud/diagnostic/sunglasses,
-/obj/item/clothing/under/syndicate/cybersun/research,
-/obj/item/clothing/under/syndicate/cybersun/research,
+/obj/item/clothing/under/cybersun/coverall,
+/obj/item/clothing/under/cybersun/coverall,
 /turf/open/floor/mineral/plastitanium,
 /area/ship/science/robotics)
 "Hr" = (
@@ -2234,8 +2234,8 @@
 /area/ship/bridge)
 "JA" = (
 /obj/structure/table,
-/obj/effect/spawner/random/food_or_drink/donkpockets,
-/obj/effect/spawner/random/food_or_drink/donkpockets,
+/obj/effect/spawner/random/food_or_drink/shoalpockets,
+/obj/effect/spawner/random/food_or_drink/shoalpockets,
 /obj/effect/turf_decal/corner/transparent/bar{
 	dir = 1
 	},
@@ -3066,8 +3066,8 @@
 /obj/item/radio,
 /obj/item/radio,
 /obj/item/radio/intercom/directional/north,
-/obj/item/clothing/under/syndicate/cybersun,
-/obj/item/clothing/under/syndicate/cybersun,
+/obj/item/clothing/under/cybersun,
+/obj/item/clothing/under/cybersun,
 /obj/item/clothing/head/soft/cybersun,
 /obj/item/clothing/head/soft/cybersun,
 /obj/machinery/camera/autoname{
@@ -3113,7 +3113,7 @@
 /obj/item/pickaxe/mini,
 /obj/item/storage/bag/ore,
 /obj/item/mining_scanner,
-/obj/item/clothing/under/syndicate/cybersun,
+/obj/item/clothing/under/cybersun,
 /turf/open/floor/plasteel/tech/grid,
 /area/ship/cargo)
 "Yn" = (

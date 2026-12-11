@@ -6,58 +6,47 @@
 
 # Teams
 
+* @CeladonSS13/heads
+
 # Head Maintainers
+# Vairkharst
 
-# MrCat15352
-
-/**/* @MrCat15352
-/**/*.dm @MrCat15352
-/**/*.ogg @MrCat15352
-/**/*.mp3 @MrCat15352
-/**/*.dmi @MrCat15352
+# /**/* @Vairkharst
+# /**/*.dm @Vairkharst
+# /**/*.ogg @Vairkharst
+# /**/*.mp3 @Vairkharst
+# /**/*.dmi @Vairkharst
 
 # Code Maintainers
 
-# MrCat15352
-
-/strings/ @MrCat15352
-/tgui/ @MrCat15352
-/sound/ @MrCat15352
-/code/ @MrCat15352
-/mod_celadon/ @MrCat15352
-/mod_celadon/_storage_sounds/ @MrCat15352
-/**/*.dm @MrCat15352
-/**/*.ogg @MrCat15352
-/**/*.mp3 @MrCat15352
+# /strings/ @MysticalFaceLesS
+# /tgui/ @MysticalFaceLesS
+# /sound/ @MysticalFaceLesS
+# /code/ @MysticalFaceLesS
+# /mod_celadon/ @MysticalFaceLesS
+# /mod_celadon/_storage_sounds/ @MysticalFaceLesS
+# /**/*.dm @MysticalFaceLesS
+# /**/*.ogg @MysticalFaceLesS
+# /**/*.mp3 @MysticalFaceLesS
 
 # Map Maintainers
 
-# MrCat15352
-
-/_maps/_mod_celadon/ @MrCat15352
-/**/*.dmm @MrCat15352
-/**/*.json @MrCat15352
-
+# /_maps/_mod_celadon/ @MysticalFaceLesS
+# /**/*.dmm @MysticalFaceLesS
+# /**/*.json @MysticalFaceLesS
 
 # Sprite Maintainers
 
-# MrCat15352
-
-/mod_celadon/_storage_icons/ @MrCat15352
-/**/*.dmi @MrCat15352
-
-# MAINTAINERS
+# /mod_celadon/_storage_icons/ @MysticalFaceLesS
+# /**/*.dmi @MysticalFaceLesS
 
 # MrCat15352
 
-/tools/ @MrCat15352
-/.github/ @MrCat15352
-/SQL/ @MrCat15352
-/bin/ @MrCat15352
-/html/ @MrCat15352
-/strings/ @MrCat15352
-/tgui/ @MrCat15352
-/code/modules/unit_tests/icons/ @MrCat15352
-
-
-# CONTRIBUTORS
+/tools/ @MysticalFaceLesS
+/.github/ @MysticalFaceLesS
+/SQL/ @MysticalFaceLesS
+/bin/ @MysticalFaceLesS
+/html/ @MysticalFaceLesS
+/strings/ @MysticalFaceLesS
+/tgui/ @MysticalFaceLesS
+/code/modules/unit_tests/ @MysticalFaceLesS

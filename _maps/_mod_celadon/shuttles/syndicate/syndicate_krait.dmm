@@ -235,7 +235,7 @@
 /obj/item/gun/ballistic/automatic/smg/cobra,
 /obj/item/gun/energy/laser/retro,
 /obj/item/gun/ballistic/automatic/pistol/rattlesnake,
-/obj/item/gun/energy/e_gun/e_old/dragnet,
+/obj/item/gun/energy/e_gun/nanotrasen/dragnet,
 /turf/open/floor/mineral/plastitanium/red,
 /area/ship/security/armory)
 "cl" = (
@@ -784,7 +784,7 @@
 /obj/effect/turf_decal/siding/wood{
 	dir = 1
 	},
-/obj/effect/spawner/random/food_or_drink/donkpockets{
+/obj/effect/spawner/random/food_or_drink/shoalpockets{
 	pixel_y = 7
 	},
 /obj/structure/table/wood,
@@ -822,13 +822,13 @@
 	req_ship_access = 1;
 	dir = 1
 	},
-/obj/item/clothing/under/syndicate/cybersun/research,
-/obj/item/clothing/under/syndicate/cybersun/officer,
-/obj/item/clothing/under/syndicate/cybersun,
-/obj/item/clothing/suit/armor/vest/capcarapace/cybersun{
+/obj/item/clothing/under/cybersun/coverall,
+/obj/item/clothing/under/cybersun/officer,
+/obj/item/clothing/under/cybersun,
+/obj/item/clothing/suit/armor/cybersun{
 	name = "Cybersun haori"
 	},
-/obj/item/clothing/head/beret/cmo/cybersun{
+/obj/item/clothing/head/cybersun/cmo{
 	name = "director beret"
 	},
 /obj/item/clothing/suit/gothcoat{
@@ -1533,7 +1533,7 @@
 /obj/effect/turf_decal/corner/opaque/syndiered/border{
 	dir = 1
 	},
-/obj/item/clothing/gloves/color/latex/nitrile/evil{
+/obj/item/clothing/gloves/nitrile/evil{
 	pixel_x = 1;
 	pixel_y = -3
 	},
@@ -1548,15 +1548,15 @@
 	},
 /obj/item/storage/box/bodybags,
 /obj/item/clothing/suit/longcoat/roboblack,
-/obj/item/clothing/gloves/color/latex/nitrile/evil{
+/obj/item/clothing/gloves/nitrile/evil{
 	pixel_x = 1;
 	pixel_y = -3
 	},
 /obj/item/gps/science,
 /obj/item/mmi/syndie,
 /obj/item/mmi/syndie,
-/obj/item/clothing/under/syndicate/cybersun/research,
-/obj/item/clothing/under/syndicate/cybersun/research,
+/obj/item/clothing/under/cybersun/coverall,
+/obj/item/clothing/under/cybersun/coverall,
 /obj/item/clothing/suit/armor/vest/syndie,
 /turf/open/floor/mineral/plastitanium,
 /area/ship/science/storage)
@@ -5005,13 +5005,13 @@
 /obj/item/clothing/under/syndicate,
 /obj/item/clothing/under/syndicate,
 /obj/item/clothing/under/syndicate,
-/obj/item/clothing/under/syndicate/cybersun/research,
-/obj/item/clothing/under/syndicate/cybersun/research,
+/obj/item/clothing/under/cybersun/coverall,
+/obj/item/clothing/under/cybersun/coverall,
 /obj/item/clothing/under/syndicate/gorlex,
 /obj/item/clothing/under/syndicate/gorlex,
 /obj/item/clothing/under/syndicate/gorlex,
-/obj/item/clothing/under/syndicate/cybersun,
-/obj/item/clothing/under/syndicate/cybersun,
+/obj/item/clothing/under/cybersun,
+/obj/item/clothing/under/cybersun,
 /obj/machinery/power/apc/auto_name/directional/east,
 /turf/open/floor/wood/walnut,
 /area/ship/crew/dorm)

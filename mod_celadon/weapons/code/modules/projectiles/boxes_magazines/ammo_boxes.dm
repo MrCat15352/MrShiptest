@@ -93,7 +93,7 @@ MARK: 5.56x45
 /obj/item/storage/box/ammo/a308/surplus
 	name = "Коробка бракованных патронов .308"
 	desc = "Не очень качественные патроны калибра .308, хуже заводских но все еще годны."
-	icon_state = "a308_brak"
+	icon_state = "a308box"
 
 /obj/item/storage/box/ammo/a308/surplus/PopulateContents()
 	var/static/items_inside = list(
@@ -104,21 +104,6 @@ MARK: 5.56x45
 	ammo_type = /obj/item/ammo_casing/a308/surplus
 	max_ammo = 10
 
-//
-// MARK: 8x58
-//
-
-//Стандартные безгильзовые патроны калибра 8x58
-
-/obj/item/ammo_box/magazine/ammo_stack/prefilled/a858
-	ammo_type = /obj/item/ammo_casing/caseless/a858
-	max_ammo = 10
-
-/obj/item/storage/box/ammo/a858_ammo_box
-	name = "Ammo box (8x58mm Caseless)"
-	desc = "A box of standard 8x58mm ammo."
-	icon = 'mod_celadon/_storage_icons/icons/items/weapons/ammo/ammo.dmi'
-	icon_state = "a858box"
 
 //
 // MARK: 410x76
@@ -142,7 +127,7 @@ MARK: 5.56x45
 /obj/item/storage/box/ammo/a410_ammo_box
 	name = "Ammo box (410x76mm buckshot)"
 	desc = "A box of buckshot 410x76mm ammo."
-	icon = 'mod_celadon/_storage_icons/icons/items/weapons/saiga_ammo.dmi'
+	icon = 'mod_celadon/_storage_icons/icons/items/weapons/ammo/ammo_boxes.dmi'
 	icon_state = "410box_buckshot"
 /obj/item/storage/box/ammo/a410_ammo_box/PopulateContents()
 	var/static/items_inside = list(
@@ -152,7 +137,7 @@ MARK: 5.56x45
 /obj/item/storage/box/ammo/a410_ammo_box/slug
 	name = "Ammo box (410x76mm slug)"
 	desc = "A box of slug 410x76mm ammo."
-	icon = 'mod_celadon/_storage_icons/icons/items/weapons/saiga_ammo.dmi'
+	icon = 'mod_celadon/_storage_icons/icons/items/weapons/ammo/ammo_boxes.dmi'
 	icon_state = "410box_slug"
 /obj/item/storage/box/ammo/a410_ammo_box/slug/PopulateContents()
 	var/static/items_inside = list(
@@ -162,31 +147,11 @@ MARK: 5.56x45
 /obj/item/storage/box/ammo/a410_ammo_box/flechette
 	name = "Ammo box (410x76mm flechette)"
 	desc = "A box of flechette 410x76mm ammo."
-	icon = 'mod_celadon/_storage_icons/icons/items/weapons/saiga_ammo.dmi'
+	icon = 'mod_celadon/_storage_icons/icons/items/weapons/ammo/ammo_boxes.dmi'
 	icon_state = "410box_flechette"
 /obj/item/storage/box/ammo/a410_ammo_box/flechette/PopulateContents()
 	var/static/items_inside = list(
 		/obj/item/ammo_box/magazine/ammo_stack/prefilled/a410/flechette = 4)
-	generate_items_inside(items_inside,src)
-
-// MARK: 7.62X54mm R
-//
-//     7.62x54mmR
-//
-/obj/item/ammo_box/magazine/ammo_stack/prefilled/x762_54
-	icon = 'mod_celadon/_storage_icons/icons/items/weapons/svd_bullet.dmi'
-	ammo_type = /obj/item/ammo_casing/x762_54
-	max_ammo = 10
-
-/obj/item/storage/box/ammo/x762_54
-	name = "box of 7.62x54mmR ammo"
-	desc = "A box of standard 7.62x54mmR ammo."
-	icon_state = "x762_54box"
-	icon = 'mod_celadon/_storage_icons/icons/items/weapons/ammo/ammo_boxes.dmi'
-
-/obj/item/storage/box/ammo/x762_54/PopulateContents()
-	var/static/items_inside = list(
-		/obj/item/ammo_box/magazine/ammo_stack/prefilled/x762_54 = 4)
 	generate_items_inside(items_inside,src)
 
 // MARK: RESPRITE
@@ -217,9 +182,6 @@ MARK: 5.56x45
 	icon = 'mod_celadon/_storage_icons/icons/items/weapons/ammo/ammo_boxes.dmi'
 	icon_state = "a556_42box_big"
 
-/obj/item/storage/box/ammo/a556_box/a856
-	icon_state = "a556_45box_big-up"
-
 /obj/item/storage/box/ammo/a556_box/m903
 	icon_state = "a556_45box_big-ap"
 
@@ -242,3 +204,33 @@ MARK: 5.56x45
 
 /obj/item/ammo_box/magazine/m57_39_sidewinder
 	icon = 'mod_celadon/_storage_icons/icons/items/weapons/ammo/ammo.dmi'
+
+// MARK: 4.6x30
+
+/obj/item/storage/box/ammo/c46x30mm
+	icon = 'mod_celadon/_storage_icons/icons/items/weapons/ammo/ammo_boxes.dmi'
+
+/obj/item/storage/box/ammo/c46x30mm/tesla
+	name = "box of 4.6x30mm tesla ammo"
+	desc = "A box of standard 4.6x30mm tesla ammo."
+	icon_state = "46x30mmbox-tesla"
+
+/obj/item/storage/box/ammo/c46x30mm/tesla/PopulateContents()
+	var/static/items_inside = list(
+		/obj/item/ammo_box/magazine/ammo_stack/prefilled/c46x30mm/tesla = 4)
+	generate_items_inside(items_inside,src)
+
+// MARK: 9x18mm
+
+//why are they not subpaths to c9mm
+/obj/item/storage/box/ammo/c9mm
+	icon = 'mod_celadon/_storage_icons/icons/items/weapons/ammo/ammo_boxes.dmi'
+
+/obj/item/storage/box/ammo/c9mm_ap
+	icon = 'mod_celadon/_storage_icons/icons/items/weapons/ammo/ammo_boxes.dmi'
+
+/obj/item/storage/box/ammo/c9mm_hp
+	icon = 'mod_celadon/_storage_icons/icons/items/weapons/ammo/ammo_boxes.dmi'
+
+/obj/item/storage/box/ammo/c9mm_rubber
+	icon = 'mod_celadon/_storage_icons/icons/items/weapons/ammo/ammo_boxes.dmi'

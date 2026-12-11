@@ -9,8 +9,8 @@
  * Glass sheets
  */
 GLOBAL_LIST_INIT(glass_recipes, list ( \
-	new/datum/stack_recipe("directional window", /obj/structure/window/unanchored, time = 0.5 SECONDS, on_floor = TRUE, window_checks = TRUE), \
-	new/datum/stack_recipe("fulltile window", /obj/structure/window/fulltile/unanchored, 2, time = 1 SECONDS, on_floor = TRUE, window_checks = TRUE), \
+	new/datum/stack_recipe("directional window", /obj/structure/window/unanchored, time = 1.5 SECONDS, on_floor = TRUE, window_checks = TRUE), \
+	new/datum/stack_recipe("fulltile window", /obj/structure/window/fulltile/unanchored, 2, time = 2 SECONDS, on_floor = TRUE, window_checks = TRUE), \
 	new/datum/stack_recipe("glass floor tile", /obj/item/stack/tile/glass, 1, 4, 20), \
 	new/datum/stack_recipe("glass shard", /obj/item/shard, 1) \
 )) // [CELADON-EDIT] - NO-MOMENTAL-CRAFT
@@ -82,10 +82,11 @@ GLOBAL_LIST_INIT(glass_recipes, list ( \
 
 
 GLOBAL_LIST_INIT(pglass_recipes, list ( \
-	new/datum/stack_recipe("directional window", /obj/structure/window/plasma/unanchored, time = 0, on_floor = TRUE, window_checks = TRUE), \
-	new/datum/stack_recipe("fulltile window", /obj/structure/window/plasma/fulltile/unanchored, 2, time = 0, on_floor = TRUE, window_checks = TRUE), \
+	new/datum/stack_recipe("directional window", /obj/structure/window/plasma/unanchored, time = 1.5 SECONDS, on_floor = TRUE, window_checks = TRUE), \
+	new/datum/stack_recipe("fulltile window", /obj/structure/window/plasma/fulltile/unanchored, 2, time = 2.5 SECONDS, on_floor = TRUE, window_checks = TRUE), \
 	new/datum/stack_recipe("plasma glass shard", /obj/item/shard/plasma, 1) \
 ))
+// [CELADON-EDIT] - NO-MOMENTAL-CRAFT
 
 /obj/item/stack/sheet/plasmaglass
 	name = "plasma glass"
@@ -356,11 +357,11 @@ GLOBAL_LIST_INIT(plastitaniumglass_recipes, list(
 /obj/item/shard/welder_act(mob/living/user, obj/item/I)
 	..()
 	if(I.use_tool(src, user, 0, volume=50))
-		var/obj/item/stack/sheet/NG = new weld_material(user.loc)
+		var/obj/item/stack/sheet/NG = new weld_material(user.loc, null, FALSE) // [/CELADON-EDIT] - var/obj/item/stack/sheet/NG = new weld_material(user.loc) - главная причина - осколок не должен сам напрашиваться  встак здесь, иначе он ломает цикл авто вставки далее
 		for(var/obj/item/stack/sheet/G in user.loc)
-			if(G == NG)
+			if(G == NG || QDELETED(G) || G.amount >= G.max_amount) // [/CELADON-EDIT] - if(G == NG)
 				continue
-			if(G.amount >= G.max_amount)
+			if(!G.can_merge(NG, TRUE)) // [/CELADON-EDIT] - if(G.amount >= G.max_amount)
 				continue
 			G.attackby(NG, user)
 		to_chat(user, span_notice("You add the newly-formed [NG.name] to the stack. It now contains [NG.amount] sheet\s."))

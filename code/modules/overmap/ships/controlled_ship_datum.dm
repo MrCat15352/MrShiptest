@@ -8,10 +8,11 @@
 /datum/overmap/ship/controlled
 	token_type = /obj/overmap/rendered
 	dock_time = 10 SECONDS
+
+	// [CELADON-EDIT] - OVERMAP SENSORS
+	// OLD CODE: interaction_options = list(INTERACTION_OVERMAP_DOCK, INTERACTION_OVERMAP_QUICKDOCK, INTERACTION_OVERMAP_HAIL, INTERACTION_OVERMAP_INTERDICTION)
 	interaction_options = list(INTERACTION_OVERMAP_DOCK, INTERACTION_OVERMAP_QUICKDOCK, INTERACTION_OVERMAP_INTERDICTION)
 	interaction_hail = list(INTERACTION_OVERMAP_HAIL)
-
-	// [CELADON-ADD] - OVERMAP SENSORS
 	var/default_sensor_range = 4
 	// [/CELADON-ADD]
 
@@ -53,7 +54,8 @@
 	/// List of mob refs indexed by their job instance
 	var/list/datum/weakref/job_holder_refs = list()
 
-	var/list/datum/mind/owner_candidates
+	/// Dictionary of all candidate minds associated with a list containing their real name and whether they are eligible
+	var/list/list/owner_candidates
 
 	/// The mob of the current ship owner. Tracking mostly uses this; that lets us pick up on logouts, which let us
 	/// determine if a player is switching to control of a mob with a different mind, who thus shouldn't be the ship owner.
@@ -89,19 +91,9 @@
 	///The cooldown for events hitting this ship. Generally used by events with a big consquence and fires slower than normal, like flares
 	COOLDOWN_DECLARE(event_cooldown)
 
-	/// [CELADON-ADD] Таймер, что даёт время на становление пиратами или пацифистами для независимых суден.
-	COOLDOWN_DECLARE(rename_prefix_cooldown)
-	/// [/CELADON-ADD]
-
 /datum/overmap/ship/controlled/Rename(new_name, force = FALSE)
 	var/old_name = name
-	var/full_name = "Error"
-	// [CELADON-ADD] - Возможность сменить префикс корабля для PISV или RSV.
-	if(!COOLDOWN_FINISHED(src, rename_prefix_cooldown))
-		full_name = "[new_name]"
-	else
-		full_name = "[source_template.prefix] [new_name]"
-	// [/CELADON-ADD]
+	var/full_name = "[source_template.prefix] [new_name]"
 	if(!force && !COOLDOWN_FINISHED(src, rename_cooldown) || !..(full_name, force))
 		return FALSE
 
@@ -153,6 +145,9 @@
 
 			refresh_engines()
 		default_sensor_range = source_template.def_sensor_range
+		// [CELADON-ADD] - Сенсоры корабля при создании теперь получают максимальное значение, вместо 1.
+		sensor_range = default_sensor_range
+		// [/CELADON-ADD]
 		ship_account = new(name, source_template.starting_funds)
 		if(outpost_special_docking_perms)
 			outpost_special_dock_perms = TRUE
@@ -182,8 +177,6 @@
 			outpost.radio.name = "Outpost Security System"
 			var/T = rand(180,360) SECONDS //3-5mins
 			addtimer(CALLBACK(outpost.radio, TYPE_PROC_REF(/obj/item, talk_into), outpost.radio, "На датчиках дальнего действия обнаружен неавторизированный корабль. Всем кораблям рекомендуется быть в боевой готовности.", FREQ_WIDEBAND), T)
-	// При создании корабля даётся 10 минут на то, чтобы стать PISV или RSV.
-	COOLDOWN_START(src, rename_prefix_cooldown, 10 MINUTES)
 
 /datum/overmap/outpost // Это тут потому-что если верхнее перепишется, то нижнее тоже. Срать вечно 🤙
 	var/obj/item/radio/intercom/wideband/radio
@@ -198,7 +191,7 @@
 	SSovermap.controlled_ships -= src
 	current_overmap.controlled_ships -= src
 	helms.Cut()
-	QDEL_LIST(missions)
+	LAZYCLEARLIST(missions) // [CELADON-EDIT] QDEL_LIST(missions)
 	LAZYCLEARLIST(owner_candidates)
 	if(!QDELETED(shuttle_port))
 		shuttle_port.current_ship = null
@@ -277,8 +270,10 @@
 		return new /datum/docking_ticket(override_dock, src, dock_requester)
 
 	for(var/obj/docking_port/stationary/docking_port in shuttle_port.docking_points)
-		if(dock_requester.shuttle_port.check_dock(docking_port))
+		if(dock_requester.shuttle_port.check_dock(docking_port, TRUE, FALSE))
 			return new /datum/docking_ticket(docking_port, src, dock_requester)
+	if(shuttle_port.docking_points.len)
+		return new /datum/docking_ticket(_docking_error = "ERROR: [src] has docking ports, however vessel is unable to dock to any. Attempt manual docking for more information. Aborting docking.")
 	return ..()
 
 /datum/overmap/ship/controlled/get_dockable_locations(datum/overmap/requesting_interactor)
@@ -572,7 +567,6 @@
 		SStgui.close_uis(helm)
 		helm.say(helm_locked ? "Helm console is now locked." : "Helm console has been unlocked.")
 
-
 /datum/overmap/ship/controlled/alter_token_appearance()
 	if(!source_template)
 		return ..()
@@ -616,6 +610,12 @@
 	if(our_helm)
 		our_helm.cancel_jump()
 
+///Checks to see if the ship already has a high priority mission.
+/datum/overmap/ship/controlled/proc/check_for_high_priority_mission()
+	for(var/datum/mission/target_mission as anything in missions)
+		if(target_mission.high_priority == TRUE)
+			return TRUE
+	return FALSE
 
 /obj/item/key/ship
 	name = "ship key"

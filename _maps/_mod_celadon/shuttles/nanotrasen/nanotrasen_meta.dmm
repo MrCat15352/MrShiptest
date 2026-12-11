@@ -61,7 +61,7 @@
 /turf/open/floor/plasteel/patterned,
 /area/ship/hallway/central)
 "ak" = (
-/obj/effect/turf_decal/ntspaceworks_small,
+/obj/effect/turf_decal/nanotrasenspaceworks_small,
 /turf/open/floor/plasteel/patterned,
 /area/ship/cargo)
 "al" = (
@@ -268,7 +268,7 @@
 "aL" = (
 /obj/item/radio/intercom/directional/east,
 /obj/effect/decal/cleanable/dirt/dust,
-/obj/effect/turf_decal/corner/opaque/ntblue/border{
+/obj/effect/turf_decal/corner/opaque/nanotrasenblue/border{
 	dir = 4
 	},
 /obj/item/banner/nanotrasen/mundane,
@@ -278,7 +278,7 @@
 /obj/structure/disposalpipe/segment{
 	dir = 4
 	},
-/obj/effect/turf_decal/ntspaceworks_small/right{
+/obj/effect/turf_decal/nanotrasenspaceworks_small/right{
 	dir = 1
 	},
 /turf/open/floor/plasteel/patterned,
@@ -319,7 +319,7 @@
 /obj/machinery/atmospherics/pipe/simple/scrubbers/hidden/layer4{
 	dir = 4
 	},
-/obj/effect/turf_decal/ntspaceworks_small,
+/obj/effect/turf_decal/nanotrasenspaceworks_small,
 /turf/open/floor/plasteel/tech,
 /area/ship/crew/dorm/captain)
 "aQ" = (
@@ -657,7 +657,7 @@
 /obj/machinery/atmospherics/pipe/simple/supply/hidden/layer2{
 	dir = 8
 	},
-/obj/effect/turf_decal/corner/opaque/ntblue/border,
+/obj/effect/turf_decal/corner/opaque/nanotrasenblue/border,
 /turf/open/floor/plasteel/dark,
 /area/ship/crew)
 "ca" = (
@@ -730,7 +730,7 @@
 /obj/structure/chair/comfy/shuttle{
 	dir = 4
 	},
-/obj/effect/turf_decal/corner/opaque/ntblue/half{
+/obj/effect/turf_decal/corner/opaque/nanotrasenblue/half{
 	dir = 1
 	},
 /turf/open/floor/plasteel/white,
@@ -1015,7 +1015,7 @@
 "cW" = (
 /obj/structure/flora/bigplant,
 /obj/machinery/atmospherics/components/unary/vent_scrubber/on/layer4,
-/obj/effect/turf_decal/corner/opaque/ntblue/border{
+/obj/effect/turf_decal/corner/opaque/nanotrasenblue/border{
 	dir = 9
 	},
 /turf/open/floor/plasteel/dark,
@@ -1095,7 +1095,7 @@
 /obj/machinery/atmospherics/components/unary/vent_scrubber/on/layer4{
 	dir = 1
 	},
-/obj/effect/turf_decal/corner/opaque/ntblue{
+/obj/effect/turf_decal/corner/opaque/nanotrasenblue{
 	dir = 4
 	},
 /obj/structure/closet/wall/directional/west,
@@ -1360,7 +1360,7 @@
 	},
 /area/ship/engineering)
 "dZ" = (
-/obj/machinery/porta_turret/ship/nt/light{
+/obj/machinery/porta_turret/ship/nanotrasen/light{
 	dir = 10;
 	id = "meta_turrets"
 	},
@@ -1621,7 +1621,7 @@
 	id = "meta_crewwindows"
 	},
 /obj/item/stock_parts/cell/gun,
-/obj/effect/turf_decal/corner/opaque/ntblue/half{
+/obj/effect/turf_decal/corner/opaque/nanotrasenblue/half{
 	dir = 1
 	},
 /obj/item/stock_parts/cell/gun,
@@ -1772,7 +1772,7 @@
 /turf/open/floor/plating,
 /area/ship/cargo)
 "hV" = (
-/obj/machinery/porta_turret/ship/nt{
+/obj/machinery/porta_turret/ship/nanotrasen{
 	dir = 5;
 	id = "meta_turrets"
 	},
@@ -1793,7 +1793,7 @@
 /obj/machinery/atmospherics/pipe/simple/supply/hidden/layer2{
 	dir = 8
 	},
-/obj/effect/turf_decal/corner/opaque/ntblue/border{
+/obj/effect/turf_decal/corner/opaque/nanotrasenblue/border{
 	dir = 6
 	},
 /turf/open/floor/plasteel/dark,
@@ -1844,7 +1844,7 @@
 	dir = 8;
 	icon_state = "computer-middle"
 	},
-/obj/effect/turf_decal/corner/opaque/ntblue/half{
+/obj/effect/turf_decal/corner/opaque/nanotrasenblue/half{
 	dir = 4
 	},
 /turf/open/floor/plasteel/white,
@@ -1868,7 +1868,7 @@
 /turf/open/floor/plating,
 /area/ship/engineering)
 "jd" = (
-/obj/structure/sign/poster/official/random,
+/obj/structure/sign/poster/nanotrasen/random,
 /turf/closed/wall/mineral/titanium/nodiagonal,
 /area/ship/crew/dorm/captain)
 "jk" = (
@@ -2294,7 +2294,7 @@
 /obj/machinery/atmospherics/pipe/simple/supply/hidden/layer2{
 	dir = 8
 	},
-/obj/effect/turf_decal/corner/opaque/ntblue/border,
+/obj/effect/turf_decal/corner/opaque/nanotrasenblue/border,
 /obj/effect/decal/cleanable/dirt/dust,
 /turf/open/floor/plasteel/dark,
 /area/ship/crew)
@@ -2420,7 +2420,7 @@
 "nR" = (
 /obj/structure/table,
 /obj/machinery/light/dim/directional/east,
-/obj/effect/turf_decal/corner/opaque/ntblue/border{
+/obj/effect/turf_decal/corner/opaque/nanotrasenblue/border{
 	dir = 4
 	},
 /turf/open/floor/plasteel/patterned,
@@ -2573,7 +2573,7 @@
 /turf/open/floor/plating,
 /area/ship/engineering)
 "pX" = (
-/obj/machinery/porta_turret/ship/nt{
+/obj/machinery/porta_turret/ship/nanotrasen{
 	dir = 6;
 	id = "meta_turrets"
 	},
@@ -2689,7 +2689,7 @@
 	dir = 4
 	},
 /obj/effect/decal/cleanable/dirt/dust,
-/obj/effect/turf_decal/corner/opaque/ntblue/border{
+/obj/effect/turf_decal/corner/opaque/nanotrasenblue/border{
 	dir = 4
 	},
 /turf/open/floor/plasteel/patterned,
@@ -2733,7 +2733,7 @@
 /obj/machinery/firealarm/directional/south,
 /obj/structure/table/reinforced/titaniumglass,
 /obj/machinery/recharger,
-/obj/effect/turf_decal/corner/opaque/ntblue/half,
+/obj/effect/turf_decal/corner/opaque/nanotrasenblue/half,
 /obj/item/gps{
 	pixel_x = -10;
 	pixel_y = 1
@@ -2899,7 +2899,7 @@
 /turf/open/floor/plasteel/white,
 /area/ship/crew)
 "tl" = (
-/obj/structure/sign/poster/official/random,
+/obj/structure/sign/poster/nanotrasen/random,
 /turf/closed/wall/mineral/titanium/nodiagonal,
 /area/ship/engineering)
 "to" = (
@@ -2907,7 +2907,7 @@
 	dir = 1
 	},
 /obj/structure/closet/crate/engineering/electrical,
-/obj/item/clothing/gloves/color/yellow,
+/obj/item/clothing/gloves/insulated,
 /obj/item/stack/cable_coil/red,
 /obj/item/stock_parts/cell/high/empty,
 /obj/item/stock_parts/cell,
@@ -2933,7 +2933,7 @@
 /turf/open/floor/plasteel/tech,
 /area/ship/crew)
 "tx" = (
-/obj/machinery/porta_turret/ship/nt/light{
+/obj/machinery/porta_turret/ship/nanotrasen/light{
 	dir = 9;
 	id = "meta_turrets"
 	},
@@ -2949,7 +2949,7 @@
 /turf/open/floor/plasteel/stairs/mid,
 /area/ship/cargo)
 "tL" = (
-/obj/machinery/porta_turret/ship/nt/light{
+/obj/machinery/porta_turret/ship/nanotrasen/light{
 	dir = 6;
 	id = "meta_turrets"
 	},
@@ -2974,7 +2974,7 @@
 /turf/open/floor/plasteel/patterned,
 /area/ship/cargo)
 "tU" = (
-/obj/effect/turf_decal/corner/opaque/ntblue/bordercorner{
+/obj/effect/turf_decal/corner/opaque/nanotrasenblue/bordercorner{
 	dir = 1;
 	pixel_y = 1
 	},
@@ -3056,7 +3056,7 @@
 /turf/open/floor/plasteel/patterned,
 /area/ship/storage)
 "uf" = (
-/obj/structure/sign/poster/official/random,
+/obj/structure/sign/poster/nanotrasen/random,
 /turf/closed/wall/mineral/titanium/nodiagonal,
 /area/ship/crew)
 "uk" = (
@@ -3239,7 +3239,7 @@
 /turf/open/floor/plasteel/dark,
 /area/ship/crew)
 "vR" = (
-/obj/effect/turf_decal/corner/opaque/ntblue/border{
+/obj/effect/turf_decal/corner/opaque/nanotrasenblue/border{
 	dir = 1
 	},
 /obj/structure/chair/bench/orange/directional/south,
@@ -3248,13 +3248,13 @@
 /area/ship/crew)
 "vV" = (
 /obj/machinery/vending/cigarette,
-/obj/effect/turf_decal/corner/opaque/ntblue/border{
+/obj/effect/turf_decal/corner/opaque/nanotrasenblue/border{
 	dir = 4
 	},
 /turf/open/floor/plasteel/patterned,
 /area/ship/hallway/central)
 "vX" = (
-/obj/effect/turf_decal/corner/opaque/ntblue/border{
+/obj/effect/turf_decal/corner/opaque/nanotrasenblue/border{
 	dir = 4
 	},
 /obj/effect/decal/cleanable/dirt/dust,
@@ -3332,7 +3332,7 @@
 /area/ship/cargo)
 "xo" = (
 /obj/machinery/airalarm/directional/south,
-/obj/effect/turf_decal/corner/opaque/ntblue/half,
+/obj/effect/turf_decal/corner/opaque/nanotrasenblue/half,
 /turf/open/floor/plasteel/white,
 /area/ship/bridge)
 "xx" = (
@@ -3481,7 +3481,7 @@
 	pixel_y = 23
 	},
 /obj/machinery/computer/cryopod/directional/east,
-/obj/effect/turf_decal/corner/opaque/ntblue{
+/obj/effect/turf_decal/corner/opaque/nanotrasenblue{
 	dir = 8
 	},
 /obj/machinery/cryopod{
@@ -3709,7 +3709,7 @@
 	dir = 4
 	},
 /obj/machinery/atmospherics/pipe/manifold/supply/hidden/layer2,
-/obj/effect/turf_decal/ntspaceworks_small/right,
+/obj/effect/turf_decal/nanotrasenspaceworks_small/right,
 /turf/open/floor/plasteel/tech,
 /area/ship/crew/dorm/captain)
 "Cn" = (
@@ -3732,14 +3732,15 @@
 /turf/open/floor/plasteel/patterned,
 /area/ship/hallway/central)
 "Cp" = (
-/obj/effect/turf_decal/corner/opaque/ntblue/three_quarters{
+/obj/effect/turf_decal/corner/opaque/nanotrasenblue/three_quarters{
 	dir = 8
 	},
 /obj/machinery/computer/crew{
 	dir = 8;
 	icon_state = "computer-left"
 	},
-/obj/structure/sign/poster/retro/lasergun{
+/obj/structure/sign/poster/retro/nanotrasen/lasergun{
+	pixel_x = 0;
 	pixel_y = 30
 	},
 /turf/open/floor/plasteel/white,
@@ -3884,7 +3885,7 @@
 /obj/structure/disposalpipe/segment{
 	dir = 4
 	},
-/obj/effect/turf_decal/ntspaceworks_small/left{
+/obj/effect/turf_decal/nanotrasenspaceworks_small/left{
 	dir = 1
 	},
 /turf/open/floor/plasteel/patterned,
@@ -4187,7 +4188,7 @@
 	name = "\proper captain's locker";
 	req_access_txt = "20"
 	},
-/obj/item/clothing/gloves/color/captain/nt,
+/obj/item/clothing/gloves/color/captain/nanotrasen,
 /obj/item/clothing/suit/armor/nanotrasen/captain/parade,
 /obj/item/clothing/suit/armor/nanotrasen/captain,
 /obj/item/clothing/under/nanotrasen/captain,
@@ -4204,7 +4205,7 @@
 	color = "#332521"
 	},
 /obj/item/radio/headset/nanotrasen/alt/captain,
-/obj/item/gun/energy/e_gun/e_old/mini,
+/obj/item/gun/energy/e_gun/nanotrasen/ember,
 /turf/open/floor/wood/ebony,
 /area/ship/crew/dorm/captain)
 "Hk" = (
@@ -4284,7 +4285,7 @@
 	dir = 8
 	},
 /obj/machinery/disposal/bin,
-/obj/effect/turf_decal/corner/opaque/ntblue/border{
+/obj/effect/turf_decal/corner/opaque/nanotrasenblue/border{
 	dir = 4
 	},
 /turf/open/floor/plasteel/patterned,
@@ -4308,7 +4309,7 @@
 /turf/open/floor/plasteel/patterned,
 /area/ship/hallway/central)
 "Il" = (
-/obj/effect/turf_decal/ntspaceworks_small/right,
+/obj/effect/turf_decal/nanotrasenspaceworks_small/right,
 /turf/open/floor/plasteel/patterned,
 /area/ship/cargo)
 "Iz" = (
@@ -4347,7 +4348,7 @@
 /turf/open/floor/plasteel/dark,
 /area/ship/cargo/office)
 "IR" = (
-/obj/effect/turf_decal/corner/opaque/ntblue/border{
+/obj/effect/turf_decal/corner/opaque/nanotrasenblue/border{
 	dir = 5
 	},
 /obj/structure/chair/bench/orange/directional/south,
@@ -4415,7 +4416,7 @@
 /turf/open/floor/wood/walnut,
 /area/ship/crew/dorm/dormtwo)
 "JO" = (
-/obj/machinery/porta_turret/ship/nt/light{
+/obj/machinery/porta_turret/ship/nanotrasen/light{
 	dir = 5;
 	id = "meta_turrets"
 	},
@@ -4465,7 +4466,7 @@
 /obj/structure/disposalpipe/segment{
 	dir = 4
 	},
-/obj/effect/turf_decal/ntspaceworks_small{
+/obj/effect/turf_decal/nanotrasenspaceworks_small{
 	dir = 1
 	},
 /turf/open/floor/plasteel/patterned,
@@ -4583,7 +4584,7 @@
 /turf/open/floor/plasteel/patterned,
 /area/ship/cargo/office)
 "LO" = (
-/obj/structure/sign/poster/official/random,
+/obj/structure/sign/poster/nanotrasen/random,
 /turf/closed/wall/mineral/titanium/nodiagonal,
 /area/ship/cargo/office)
 "Ma" = (
@@ -4876,7 +4877,7 @@
 "Oo" = (
 /obj/effect/decal/cleanable/ash,
 /obj/machinery/firealarm/directional/west,
-/obj/effect/turf_decal/corner/opaque/ntblue/border{
+/obj/effect/turf_decal/corner/opaque/nanotrasenblue/border{
 	dir = 9
 	},
 /obj/machinery/vending/boozeomat{
@@ -4974,7 +4975,7 @@
 /turf/open/floor/wood/yew,
 /area/ship/crew)
 "Qi" = (
-/obj/structure/sign/poster/official/random,
+/obj/structure/sign/poster/nanotrasen/random,
 /turf/closed/wall/mineral/titanium,
 /area/ship/engineering)
 "Qs" = (
@@ -4985,7 +4986,7 @@
 	dir = 1
 	},
 /obj/machinery/atmospherics/pipe/manifold/scrubbers/hidden/layer4,
-/obj/effect/turf_decal/corner/opaque/ntblue/border{
+/obj/effect/turf_decal/corner/opaque/nanotrasenblue/border{
 	dir = 10
 	},
 /turf/open/floor/plasteel/dark,
@@ -5125,18 +5126,20 @@
 /area/ship/bridge)
 "RM" = (
 /obj/machinery/turretid/ship{
-	pixel_y = -24;
+	pixel_y = -26;
 	req_access = null;
 	locked = 0;
-	id = "meta_turrets"
+	id = "meta_turrets";
+	dir = 1;
+	pixel_x = 0
 	},
 /obj/machinery/atmospherics/components/unary/vent_pump/on/layer2{
 	dir = 1
 	},
+/obj/effect/turf_decal/corner/opaque/nanotrasenblue/half,
 /obj/structure/chair/comfy/shuttle{
 	dir = 4
 	},
-/obj/effect/turf_decal/corner/opaque/ntblue/half,
 /turf/open/floor/plasteel/white,
 /area/ship/bridge)
 "RQ" = (
@@ -5291,7 +5294,7 @@
 	id = "meta_windows"
 	},
 /obj/machinery/atmospherics/components/unary/vent_scrubber/on/layer4,
-/obj/effect/turf_decal/corner/opaque/ntblue/half{
+/obj/effect/turf_decal/corner/opaque/nanotrasenblue/half{
 	dir = 1
 	},
 /turf/open/floor/plasteel/white,
@@ -5356,7 +5359,7 @@
 /obj/machinery/atmospherics/pipe/simple/scrubbers/hidden/layer4{
 	dir = 4
 	},
-/obj/effect/turf_decal/ntspaceworks_small/left,
+/obj/effect/turf_decal/nanotrasenspaceworks_small/left,
 /turf/open/floor/plasteel/tech,
 /area/ship/crew/dorm/captain)
 "TF" = (
@@ -5569,7 +5572,7 @@
 /obj/structure/bed/roller,
 /obj/item/storage/firstaid/medical,
 /obj/item/clothing/neck/stethoscope,
-/obj/effect/turf_decal/ntspaceworks_small/left,
+/obj/effect/turf_decal/nanotrasenspaceworks_small/left,
 /turf/open/floor/plasteel/patterned,
 /area/ship/cargo)
 "UZ" = (
@@ -5613,7 +5616,7 @@
 /obj/machinery/atmospherics/components/unary/vent_pump/on/layer2{
 	dir = 1
 	},
-/obj/effect/turf_decal/corner/opaque/ntblue,
+/obj/effect/turf_decal/corner/opaque/nanotrasenblue,
 /turf/open/floor/plasteel/dark,
 /area/ship/crew)
 "Vq" = (
@@ -5705,7 +5708,7 @@
 	},
 /obj/machinery/airalarm/directional/south,
 /obj/machinery/light/dim/directional/east,
-/obj/effect/turf_decal/corner/opaque/ntblue{
+/obj/effect/turf_decal/corner/opaque/nanotrasenblue{
 	dir = 1
 	},
 /turf/open/floor/plasteel/dark,
@@ -5724,7 +5727,9 @@
 /turf/open/floor/plasteel/white,
 /area/ship/crew)
 "WK" = (
-/obj/effect/turf_decal/corner/opaque/ntblue/three_quarters,
+/obj/effect/turf_decal/corner/opaque/nanotrasenblue/three_quarters{
+	dir = 2
+	},
 /obj/item/radio/intercom/wideband/directional/south,
 /obj/machinery/computer/secure_data{
 	dir = 8;
@@ -5787,7 +5792,7 @@
 "Xq" = (
 /obj/machinery/firealarm/directional/east,
 /obj/effect/decal/cleanable/dirt/dust,
-/obj/effect/turf_decal/corner/opaque/ntblue/border{
+/obj/effect/turf_decal/corner/opaque/nanotrasenblue/border{
 	dir = 4
 	},
 /obj/item/banner/nanotrasen/mundane,

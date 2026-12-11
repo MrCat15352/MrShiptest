@@ -3,8 +3,8 @@
 	name = "\improper Vox"
 	id = SPECIES_VOX
 	default_color = "6060FF"
+	inherent_traits = list(TRAIT_TAILED,)
 	species_age_max = 280
-	species_traits = list(HAS_BONE, HAS_FLESH)
 	mutant_bodyparts = list("vox_head_quills", "vox_neck_quills")
 	default_features = list("mcolor" = "0F0", "wings" = "None", "vox_head_quills" = "None", "vox_neck_quills" = "None")
 	meat = /obj/item/food/meat/slab/chicken
@@ -20,7 +20,6 @@
 	punchdamagelow = 6
 	punchdamagehigh = 12
 	coldmod = 0.8	// [CELADON-ADD] - CELADON_BALANCE_SPECIES - Даем воксам резист к холоду на 20%
-	mutanttongue = /obj/item/organ/tongue/vox
 	species_language_holder = /datum/language_holder/vox
 
 	bodytemp_heat_divisor = VOX_BODYTEMP_HEAT_DIVISOR
@@ -39,6 +38,18 @@
 	damage_overlay_type = "vox"
 	fire_overlay = "generic"
 
+	species_organs = list(
+		ORGAN_SLOT_BRAIN = /obj/item/organ/brain,
+		ORGAN_SLOT_HEART = /obj/item/organ/heart,
+		ORGAN_SLOT_LUNGS = /obj/item/organ/lungs,
+		ORGAN_SLOT_EYES = /obj/item/organ/eyes,
+		ORGAN_SLOT_EARS = /obj/item/organ/ears,
+		ORGAN_SLOT_TONGUE = /obj/item/organ/tongue/vox,
+		ORGAN_SLOT_LIVER = /obj/item/organ/liver,
+		ORGAN_SLOT_STOMACH = /obj/item/organ/stomach,
+		ORGAN_SLOT_APPENDIX = /obj/item/organ/appendix,
+	)
+
 	species_limbs = list(
 		BODY_ZONE_CHEST = /obj/item/bodypart/chest/vox,
 		BODY_ZONE_HEAD = /obj/item/bodypart/head/vox,
@@ -46,15 +57,6 @@
 		BODY_ZONE_R_ARM = /obj/item/bodypart/r_arm/vox,
 		BODY_ZONE_L_LEG = /obj/item/bodypart/leg/left/vox,
 		BODY_ZONE_R_LEG = /obj/item/bodypart/leg/right/vox,
-	)
-
-	species_robotic_limbs = list(
-		BODY_ZONE_CHEST = /obj/item/bodypart/chest/robot/vox,
-		BODY_ZONE_HEAD = /obj/item/bodypart/head/robot/vox,
-		BODY_ZONE_L_ARM = /obj/item/bodypart/l_arm/robot/surplus/vox,
-		BODY_ZONE_R_ARM = /obj/item/bodypart/r_arm/robot/surplus/vox,
-		BODY_ZONE_L_LEG = /obj/item/bodypart/leg/left/robot/surplus/vox,
-		BODY_ZONE_R_LEG = /obj/item/bodypart/leg/right/robot/surplus/vox,
 	)
 
 	var/datum/action/innate/tail_hold/tail_action
@@ -85,12 +87,12 @@
 	// Why not just use HEAD_LAYER? Well, because HEAD_LAYER is a number, and if you try to use numbers as indexes,
 	// BYOND will try to make it an ordered list. So, we have to use a string. This is annoying, but it's the only way to do it smoothly.
 	offset_clothing = list(
-		"[SUIT_STORE_LAYER]" = list(
-							"[NORTH]" = list("x" = 8, "y" = 0),
-							"[EAST]" = list("x" = 8, "y" = 0),
-							"[SOUTH]" = list("x" = 8, "y" = 0),
-							"[WEST]" = list("x" =  -8, "y" = 0)
-							),
+		"[SUIT_STORE_LAYER]" = list( // [CELADON-ADD] - SPECIES OFFSETS
+							"[NORTH]" = list("x" = 9, "y" = -3),
+							"[EAST]" = list("x" = 16, "y" = -3),
+							"[SOUTH]" = list("x" = 9, "y" = -3),
+							"[WEST]" = list("x" =  0, "y" = -3)
+							), // [CELADON-ADD] - SPECIES OFFSETS
 		"[EARS_LAYER]" = list(
 							"[NORTH]" = list("x" = 8, "y" = 0),
 							"[EAST]" = list("x" = 8, "y" = 0),
@@ -103,6 +105,12 @@
 							"[SOUTH]" = list("x" = 8, "y" = 0),
 							"[WEST]" = list("x" =  0, "y" = 0)
 							),
+		"[BACK_LAYER]" = list( // [CELADON-ADD] - SPECIES OFFSETS
+							"[NORTH]" = list("x" = 8, "y" = 0),
+							"[EAST]" = list("x" = 16, "y" = 0),
+							"[SOUTH]" = list("x" = 8, "y" = 0),
+							"[WEST]" = list("x" =  0, "y" = 0)
+							), // [CELADON-ADD] - SPECIES OFFSETS
 	)
 
 /datum/species/vox/random_name(gender,unique,lastname)

@@ -1,3 +1,39 @@
+//core desc
+/obj/item/mod/core/plasma
+	desc = "Nanotrasen's attempt at capitalizing on their plasma research. These plasma cores are refueled \
+		through plasma ore, allowing for easy continued use by their mining squads."
+
+//module desc
+/obj/item/mod/module/hat_stabilizer
+	desc = "A simple set of deployable stands, directly atop one's head; \
+		these will deploy under a select few hats to keep them from falling off, allowing them to be worn atop the sealed helmet. \
+		You still need to take the hat off your head while the helmet deploys, though. \
+		This is a must-have for Nanotrasen Captains, enabling them to show off their authoritative hat even while in their MODsuit."
+
+/obj/item/mod/module/quick_carry
+	desc = "A suite of advanced servos, redirecting power from the suit's arms to help carry the wounded; \
+		or simply for fun. However, Nanotrasen has locked the module's ability to assist in hand-to-hand combat."
+
+/obj/item/mod/module/reagent_scanner
+	desc = "A module based off research-oriented Nanotrasen HUDs, this is capable of scanning the contents of \
+		containers and projecting the information in an easy-to-read format on the wearer's display. \
+		It cannot detect flavors, so that's up to you."
+
+/obj/item/mod/module/storage/bluespace
+	desc = "A storage system developed by Nanotrasen, these compartments employ \
+		miniaturized bluespace pockets for the ultimate in storage technology; regardless of the weight of objects put inside."
+
+/obj/item/mod/module/gps
+	desc = "This module uses common Nanotrasen technology to calculate the user's position anywhere in space, \
+		down to the exact coordinates. This information is fed to a central database viewable from the device itself, \
+		though using it to help people is up to you."
+
+/obj/item/mod/module/clamp
+	name = "MOD hydraulic clamp module"
+	desc = "A series of actuators installed into both arms of the suit, boasting a lifting capacity of almost a ton. \
+		However, this design has been locked by Nanotrasen to be primarily utilized for lifting various crates. \
+		A lot of people would say that loading cargo is a dull job, but you could not disagree more."
+
 // Добавляем поддержку крашера ибо прикольно.
 // Переопределяет прок. Ктрл клик с расширениями вскода чтобы узнать где
 /obj/item/mod/module/magnetic_harness/Initialize(mapload)
@@ -40,6 +76,8 @@
 	var/spawn_time = 15 SECONDS
 
 /obj/item/mod/module/dispenser/mirage/moving
+	name = "MOD moving mirage grenade dispenser module"
+	desc = "This module can create mirage grenades at the user's liking. These grenades create moving holographic copies of the user."
 	dispense_type = /obj/item/grenade/mirage/moving
 
 /obj/item/grenade/mirage/moving
@@ -198,57 +236,14 @@
 	sparks.start()
 */
 
-// MARK: WARP
-///Телепорт, то там роллится 3 д4 и на эту дистанцию тепает. Если три одинаковые цифры выпали, то происходит прикол, который игроки должны сами найти.
-/obj/item/mod/module/unstable_warp
-	name = "MOD Slipstream warp module"
-	desc = "The Slipstream program is a unique innovation. The module itself is a miniaturized near-lightspeed drive capable of transporting the user through bluespace with acceptable accuracy.\n\
-	The technology is temperamental, at best: nothing smaller than an armored human being can survive and the stress of exposed blink travel,\n\
-	and the experience can be traumatic to the user."
-	module_type = MODULE_ACTIVE
-	complexity = 4
-	active_power_cost = DEFAULT_CHARGE_DRAIN * 2
-	incompatible_modules = list(/obj/item/mod/module/unstable_warp)
-	cooldown_time = 3 SECONDS
-	overlay_state_inactive = "inteq_module_light"
-	var/turf/old_loc
-	use_power_cost = 1000
+/obj/item/flashlight/seclite/devil
+	name = "seclite"
+	desc = "A robust flashlight usually used by security. This one feels... Different."
+	light_color = "#cf2f2f" //Cit lighting
+	light_power = 1.2
 
-/obj/item/mod/module/unstable_warp/proc/returnal()
-	if(old_loc)
-		mod.wearer.forceMove(old_loc)
-		to_chat(mod.wearer,span_alert("...What?"))
-		return TRUE
-	else
-		to_chat(mod.wearer,span_userdanger("WHY AM I NOT COMING BACK? WHERE AM I? I NEED GOD'S HELP, PLEASE!"))
-		log_admin("Something broke and [mod.wearer] got stuck after using unstable warp module.")
-	return FALSE
-
-/obj/item/mod/module/unstable_warp/on_use()
-	if (!..())
-		return
-	var/list/rolls = list(rand(0,4),rand(0,4),rand(0,4))
-	if(rolls[1] == rolls[2] && rolls[1] == rolls[3] && rolls[2] == rolls[3])
-		var/list/anomalies = list(locate(85,15,1),locate(32,136,1),locate(175,186,1),locate(170,175,1),locate(170,159,1),locate(9,7,1))
-		var/turf/T = pick(anomalies)
-		var/mob/living/user = mod.wearer
-		old_loc = get_turf(user)
-		if(T && prob(90))
-			var/atom/movable/AM = user.pulling
-			if(AM)
-				AM.forceMove(T)
-			user.forceMove(T)
-			if(AM)
-				user.start_pulling(AM)
-			to_chat(user, span_notice("I blink and find myself in... What is this place?"))
-			addtimer(CALLBACK(src,PROC_REF(returnal)),10 SECONDS)
-			return
-		else
-			to_chat(user,span_danger("I feel incredibly good, I didn't warp this time."))
-			return
-	var/sum = rolls[1]+rolls[2]+rolls[3]
-	if(mod.wearer)
-		do_teleport(mod.wearer,get_ranged_target_turf(mod.wearer, mod.wearer.dir, sum))
-		drain_power(use_power_cost)
-		mod.wearer.adjustOrganLoss(ORGAN_SLOT_BRAIN, 1, 150)
-	return
+/obj/item/pen/fountain/captain/minotaur
+	name = "Old fountain pen"
+	desc = "It looks very expensive, yet old. It's smell somehow takes you back to your childhood. How odd..."
+	grind_results = list(/datum/reagent/blood = 15, /datum/reagent/cellulose = 10)
+	embedding = list("embed_chance" = 100)

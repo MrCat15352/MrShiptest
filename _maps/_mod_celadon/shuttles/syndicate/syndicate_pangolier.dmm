@@ -606,11 +606,11 @@
 	pixel_x = 9;
 	pixel_y = -6
 	},
-/obj/item/clothing/under/syndicate/cybersun/research{
+/obj/item/clothing/under/cybersun/coverall{
 	pixel_x = 10;
 	pixel_y = 1
 	},
-/obj/item/clothing/gloves/color/latex/nitrile/clip{
+/obj/item/clothing/gloves/nitrile{
 	pixel_y = -8;
 	pixel_x = -6
 	},
@@ -1909,15 +1909,15 @@
 /obj/item/storage/backpack/satchel/med{
 	pixel_y = -7
 	},
-/obj/item/clothing/under/syndicate/medic/skirt{
+/obj/item/clothing/under/cybersun/medic/skirt{
 	pixel_x = 8;
 	pixel_y = 8
 	},
-/obj/item/clothing/under/syndicate/medic{
+/obj/item/clothing/under/cybersun/medic{
 	pixel_y = 8;
 	pixel_x = -8
 	},
-/obj/item/clothing/gloves/color/latex/nitrile/evil{
+/obj/item/clothing/gloves/nitrile/evil{
 	pixel_y = -7;
 	pixel_x = -5
 	},
@@ -1937,11 +1937,11 @@
 	pixel_x = -12;
 	pixel_y = 8
 	},
-/obj/item/clothing/suit/armor/vest/trauma{
+/obj/item/clothing/suit/armor/vest/cybersun/trauma{
 	pixel_x = 12;
 	pixel_y = -2
 	},
-/obj/item/clothing/head/helmet/medical{
+/obj/item/clothing/head/helmet/m10/cybersun/trauma{
 	pixel_x = 12;
 	pixel_y = 7
 	},
@@ -2660,24 +2660,24 @@
 	pixel_x = 9;
 	pixel_y = -6
 	},
-/obj/item/clothing/under/syndicate/cybersun/officer{
+/obj/item/clothing/under/cybersun/officer{
 	pixel_x = -6
 	},
-/obj/item/clothing/under/syndicate/cybersun/research{
+/obj/item/clothing/under/cybersun/coverall{
 	pixel_x = 10;
 	pixel_y = 6;
 	name = "cybersun coveralls"
 	},
-/obj/item/clothing/suit/armor/vest/capcarapace/cybersun{
+/obj/item/clothing/suit/armor/cybersun{
 	pixel_x = 2;
 	name = "cybersun captain's haori"
 	},
-/obj/item/clothing/head/beret/cmo/cybersun{
+/obj/item/clothing/head/cybersun/cmo{
 	pixel_x = -7;
 	pixel_y = 14;
 	name = "officer beret"
 	},
-/obj/item/clothing/head/HoS/cybersun{
+/obj/item/clothing/head/cybersun{
 	pixel_y = 12;
 	pixel_x = 9;
 	name = "captain hat"
@@ -3067,15 +3067,15 @@
 /obj/effect/turf_decal/industrial/warning/fulltile,
 /obj/structure/crate_shelf,
 /obj/structure/closet/crate,
-/obj/effect/spawner/random/food_or_drink/donkpockets{
+/obj/effect/spawner/random/food_or_drink/shoalpockets{
 	pixel_y = 9;
 	pixel_x = 6
 	},
-/obj/effect/spawner/random/food_or_drink/donkpockets{
+/obj/effect/spawner/random/food_or_drink/shoalpockets{
 	pixel_y = 5;
 	pixel_x = 6
 	},
-/obj/effect/spawner/random/food_or_drink/donkpockets{
+/obj/effect/spawner/random/food_or_drink/shoalpockets{
 	pixel_y = 1;
 	pixel_x = 6
 	},
@@ -3420,11 +3420,11 @@
 	pixel_x = 9;
 	pixel_y = -6
 	},
-/obj/item/clothing/gloves/color/latex/nitrile/clip{
+/obj/item/clothing/gloves/nitrile{
 	pixel_y = -8;
 	pixel_x = -6
 	},
-/obj/item/clothing/under/syndicate/cybersun/research{
+/obj/item/clothing/under/cybersun/coverall{
 	pixel_x = 10;
 	pixel_y = 1
 	},
@@ -4011,8 +4011,8 @@
 	},
 /obj/machinery/light/directional/east,
 /obj/machinery/turretid/ship{
-	pixel_y = 28;
-	pixel_x = -1;
+	pixel_y = 29;
+	pixel_x = 0;
 	id = "Pango_turret"
 	},
 /turf/open/floor/mineral/plastitanium,
@@ -4077,7 +4077,7 @@
 	},
 /obj/machinery/vending/tool{
 	all_items_free = 1;
-	premium = list(/obj/item/storage/belt/utility = 2, /obj/item/clothing/head/welding = 1, /obj/item/clothing/gloves/color/yellow = 1)
+	premium = list(/obj/item/storage/belt/utility = 2, /obj/item/clothing/head/welding = 1, /obj/item/clothing/gloves/insulated = 1)
 	},
 /obj/machinery/firealarm/directional/east,
 /obj/machinery/light/directional/south,
@@ -4589,7 +4589,7 @@
 	dir = 4;
 	pixel_y = 14
 	},
-/obj/structure/sign/poster/official/no_erp{
+/obj/structure/sign/poster/nanotrasen/no_erp{
 	pixel_y = 32
 	},
 /turf/open/floor/plasteel/tech,
@@ -5201,11 +5201,11 @@
 /obj/structure/closet/wall/red/directional/east{
 	name = "locker"
 	},
-/obj/item/clothing/under/syndicate/cybersun{
+/obj/item/clothing/under/cybersun{
 	pixel_x = -8;
 	pixel_y = 6
 	},
-/obj/item/clothing/under/syndicate/cybersun{
+/obj/item/clothing/under/cybersun{
 	pixel_x = -8;
 	pixel_y = 6
 	},
